@@ -1,0 +1,411 @@
+:root {
+    --fondo-app: #F6F8FA;
+    --blanco: #FFFFFF;
+    --verde-principal: #45BA88;
+    --verde-oscuro: #29B462;
+    --texto-negro: #000000;
+    --texto-gris: #7F8C8D;
+    --borde-gris: #C9C8C8;
+    
+   
+    --tag-estudio-bg: #E3F2FD;
+    --tag-estudio-txt: #1E88E5;
+    --tag-trabajo-bg: #ECEFF1;
+    --tag-trabajo-txt: #455A64;
+    --tag-salud-bg: #F3E5F5;
+    --tag-salud-txt: #8E24AA;
+    --tag-personal-bg: #EFEBE9;
+    --tag-personal-txt: #5D4037;
+
+    --prio-alta-bg: #FFEBEE;
+    --prio-alta-txt: #E53935;
+    --prio-media-bg: #FFF3E0;
+    --prio-media-txt: #FB8C00;
+    --prio-baja-bg: #E8F5E9;
+    --prio-baja-txt: #43A047;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #E5E9F0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+
+.contenedor-app {
+    width: 100%;
+    max-width: 414px;
+    background-color: var(--fondo-app);
+    border-radius: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    min-height: 800px;
+    overflow: hidden;
+    padding: 24px;
+}
+
+
+.encabezado-app {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.area-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-usuario {
+    width: 36px;
+    height: 36px;
+    background-color: #4A5568;
+    color: var(--blanco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 16px;
+    border:none;
+    cursor:pointer;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.icono-check {
+    color: var(--verde-principal);
+    font-size: 24px;
+}
+
+.marca-focus {
+    font-family: Sansita Swashed, cursive;
+    font-style: normal;
+    font-weight: 900;
+    font-size: 20px;
+    color: #000000;
+}
+
+.marca-task{
+    font-family: Sansita Swashed, cursive;
+    font-style: normal;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--verde-principal);
+}
+
+
+.contenido-principal {
+    display: flex;
+    flex-direction: column;
+}
+
+.titulo-principal {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--texto-negro);
+    margin-bottom: 4px;
+}
+
+.texto-resaltado {
+    color: var(--verde-principal);
+}
+
+.fecha-actual {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--verde-principal);
+    margin-bottom: 24px;
+}
+
+
+.formulario-tarea {
+    background-color: var(--blanco);
+    border-radius: 20px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    transition: all 0.3s ease;
+}
+
+.formulario-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.formulario-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-agregar {
+    width: 35px;
+    height: 35px;
+    background-color: var(--verde-oscuro);
+    border: none;
+    border-radius: 50%;
+    color: var(--blanco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.texto-agregar {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--texto-gris);
+}
+
+.icono-flecha {
+    color: var(--texto-gris);
+    transition: transform 0.3s ease;
+}
+
+.formulario-contenido {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.formulario-contenido.abierto {
+    max-height: 220px;
+    margin-top: 16px;
+}
+
+
+.icono-flecha.rotada {
+    transform: rotate(180deg);
+}
+
+.formulario-entradas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.entrada-texto {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--borde-gris);
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+}
+
+.fila-desplegables {
+    display: flex;
+    gap: 8px;
+}
+
+.selector-personalizado {
+    flex: 1;
+    padding: 8px;
+    border: 1.5px solid var(--borde-gris);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--texto-gris);
+    background-color: var(--blanco);
+    outline: none;
+    cursor: pointer;
+}
+
+
+.contenedor-entrada-fecha {
+    position: relative;
+    flex: 1.2;
+}
+
+.entrada-fecha {
+    width: 100%;
+    color: transparent;
+}
+
+.entrada-fecha:focus, 
+.entrada-fecha:valid {
+    color: var(--texto-negro);
+}
+
+.marcador-fecha {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--texto-gris);
+    pointer-events: none;
+}
+
+.entrada-fecha:focus ~ .marcador-fecha,
+.entrada-fecha:valid ~ .marcador-fecha {
+    display: none;
+}
+
+.btn-guardar-tarea {
+    width: 100%;
+    background-color: #32AC72;
+    color: var(--blanco);
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-guardar-tarea:hover {
+    background-color: var(--verde-oscuro);
+}
+
+
+.pestanas-filtros {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.btn-pestana {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    padding: 8px 4px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--texto-gris);
+    cursor: pointer;
+    border-radius: 20px;
+    transition: all 0.2s;
+}
+
+.icono-pestana {
+    font-size: 16px;
+}
+
+.btn-pestana.activo {
+    background-color: var(--verde-principal);
+    color: var(--blanco);
+}
+
+
+.lista-tareas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tarjeta-tarea {
+    background-color: var(--blanco);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.01);
+}
+
+.tarea-izquierda {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.circulo-checkbox {
+    font-size: 24px;
+    color: var(--borde-gris);
+    cursor: pointer;
+    user-select: none;
+    margin-top: 2px;
+}
+
+.bloque-info-tarea {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.titulo-tarea {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--texto-negro);
+}
+
+.fila-etiquetas-tarea {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.etiqueta {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+
+.etiqueta-Estudio { background-color: var(--tag-estudio-bg); color: var(--tag-estudio-txt); }
+.etiqueta-Trabajo { background-color: var(--tag-trabajo-bg); color: var(--tag-trabajo-txt); }
+.etiqueta-Salud { background-color: var(--tag-salud-bg); color: var(--tag-salud-txt); }
+.etiqueta-Personal { background-color: var(--tag-personal-bg); color: var(--tag-personal-txt); }
+
+.prio-Alta { background-color: var(--prio-alta-bg); color: var(--prio-alta-txt); }
+.prio-Media { background-color: var(--prio-media-bg); color: var(--prio-media-txt); }
+.prio-Baja { background-color: var(--prio-baja-bg); color: var(--prio-baja-txt); }
+
+.etiqueta-vencimiento {
+    border: 1px solid var(--borde-gris);
+    color: var(--texto-gris);
+    background-color: var(--blanco);
+}
+
+.acciones-tarea {
+    display: flex;
+    gap: 8px;
+    color: var(--borde-gris);
+}
+
+.icono-accion {
+    font-size: 20px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.icono-accion.editar:hover { color: var(--verde-principal); }
+.icono-accion.eliminar:hover { color: var(--prio-alta-txt); }
+
+
+.tarjeta-tarea.tarjeta-completada .circulo-checkbox {
+    color: var(--verde-principal);
+}
+
+.tarjeta-tarea.tarjeta-completada .titulo-tarea {
+    text-decoration: line-through;
+    color: var(--texto-gris);
+}

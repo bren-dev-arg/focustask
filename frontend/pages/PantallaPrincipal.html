@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FocusTask - Tus tareas de Hoy</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Sansita+Swashed:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+<link rel="stylesheet" href="../css/PantallaPrincipal.css">
+
+
+</head>
+
+
+<body>
+
+
+<div class="contenedor-app">
+
+
+<header class="encabezado-app">
+
+
+<div class="area-logo">
+
+<button class="avatar-usuario" id="avatarUsuario" type="button" aria-label="Perfil"></button>
+
+<div class="marca">
+
+<span class="material-symbols-outlined icono-check"> check_circle</span>
+
+<span class="marca-focus">Focus<span class="marca-task">Task</span></span>
+
+</div>
+
+</div>
+
+</header>
+
+
+
+
+
+<main class="contenido-principal">
+
+<h1 class="titulo-principal">Tus tareas de <span class="texto-resaltado">Hoy</span></h1>
+
+<div class="fecha-actual" id="fechaActual">Cargando fecha...</div>
+
+
+<section class="formulario-tarea">
+
+
+<div class="formulario-encabezado" id="formularioEncabezado">
+
+<div class="formulario-titulo">
+
+
+<button class="btn-agregar" type="button">
+
+<span class="material-symbols-outlined">add</span>
+
+</button>
+
+
+<span class="texto-agregar">Agregar tarea</span>
+
+</div>
+
+
+<span class="material-symbols-outlined icono-flecha" id="flechaAcordeon">expand_more</span>
+
+</div>
+
+
+<div class="formulario-contenido" id="contenidoFormulario">
+
+<div class="formulario-entradas">
+
+<input type="text" id="entradaTitulo" class="entrada-texto" placeholder="¿Qué vas a hacer hoy?">
+
+<div class="fila-desplegables">
+
+
+<select id="categoria" class="selector-personalizado">
+
+<option value="">Categoría</option>
+
+<option value="1">Estudio</option>
+
+<option value="2">Trabajo</option>
+
+<option value="3">Salud</option>
+
+<option value="4">Personal</option>
+
+</select>
+
+
+<select id="prioridad" class="selector-personalizado">
+
+<option value="">Prioridad</option>
+
+<option value="1">Alta</option>
+
+<option value="2">Media</option>
+
+<option value="3">Baja</option>
+
+</select>
+
+<div class="contenedor-entrada-fecha">
+
+<input type="date" id="vencimiento" class="selector-personalizado entrada-fecha">
+
+<span class="marcador-fecha"> Vencimiento (Opcional)
+
+</span>
+
+</div>
+
+
+</div>
+
+<button class="btn-guardar-tarea" id="btnGuardar" type="button">Guardar tarea</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<nav class="pestanas-filtros">
+
+<button class="btn-pestana activo" data-filtro="todas">
+
+<span class="material-symbols-outlined icono-pestana">grid_view</span>
+
+Todas
+
+</button>
+
+
+<button class="btn-pestana" data-filtro="pendientes">
+
+<span class="material-symbols-outlined icono-pestana">radio_button_unchecked</span>
+
+Pendientes
+
+</button>
+
+
+<button class="btn-pestana" data-filtro="completadas">
+
+<span class="material-symbols-outlined icono-pestana">check_circle</span>
+
+Completadas
+
+</button>
+
+</nav>
+
+
+<div class="lista-tareas" id="contenedorTareas"></div>
+
+<template id="plantillaTarea">
+
+<div class="tarjeta-tarea">
+
+<div class="tarea-izquierda">
+
+<span class="material-symbols-outlined circulo-checkbox" data-id="">radio_button_unchecked</span>
+
+<div class="bloque-info-tarea">
+
+<span class="titulo-tarea"></span>
+
+<div class="fila-etiquetas-tarea">
+
+<span class="etiqueta categoria-tarea"></span>
+
+<span class="etiqueta prioridad-tarea"></span>
+
+<span class="etiqueta etiqueta-vencimiento fecha-tarea"></span>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="acciones-tarea">
+
+<span class="material-symbols-outlined icono-accion editar" data-id=""> edit</span>
+
+<span class="material-symbols-outlined icono-accion eliminar" data-id=""> delete </span>
+
+</div>
+
+</div>
+
+</template>
+
+</main>
+
+</div>
+
+<script type="module" src="../js/tareas/PantallaPrincipal.js"></script>
+
+</body>
+
+</html>

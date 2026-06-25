@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusTask - Crear Cuenta</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&family=Sansita+Swashed:wght@600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <link rel="stylesheet" href="../css/registrarse.css">
+</head>
+<body>
+
+    <div class="contenedor-pantalla">
+
+        <button type="button" class="boton-volver" aria-label="Volver atrás">
+            <span class="material-symbols-rounded">arrow_back_ios_new</span>
+        </button>
+
+        <div class="logo-focustask">
+            <span class="logo-negro">Focus</span><span class="logo-verde">Task</span>
+        </div>
+
+        <h1 class="titulo-pantalla">Crear Cuenta</h1>
+
+        <form id="crear-cuenta-form" class="formulario-registro" novalidate>
+
+            <div class="grupo-input">
+                <span class="material-symbols-rounded icono-google icono-usuario">person</span>
+                <input type="text" id="nombre" name="nombre" placeholder="Nombre" >
+                <small id="error-nombre" class="mensaje-error"></small>
+            </div>
+
+            <div class="grupo-input">
+                <span class="material-symbols-rounded icono-google icono-email">mail</span>
+                <input type="email" id="email" name="email" placeholder="Email" >
+                <small id="error-email" class="mensaje-error"></small>
+            </div>
+
+            <div class="grupo-input">
+                <span class="material-symbols-rounded icono-google icono-candado">lock</span>
+                <input type="password" id="contrasena" name="contrasena" placeholder="Contraseña">
+                <button type="button" id="verPassword" class="boton-password">
+                <span class="material-symbols-rounded  icono-ojo">visibility_off</span>
+                </button>
+                <small id="error-contrasena" class="mensaje-error"></small>
+            </div>
+
+            <div class="grupo-input">
+                <span class="material-symbols-rounded icono-google icono-candado">lock</span>
+                <input type="password" id="confirmar-contrasena" name="confirmarContrasena" placeholder="Confirmar Contraseña">
+                <button type="button" id="verPassword2" class="boton-password">
+                <span class="material-symbols-rounded  icono-ojo">visibility_off</span>
+                </button>
+                 <small id="error-confirmar" class="mensaje-error"></small>
+            </div>
+
+            
+            <button type="submit" class="boton-enviar">
+                <span class="texto-boton">Crear Cuenta</span>
+            </button>
+
+        </form>
+
+        <div id="mensaje-general" class="mensaje-general"></div>
+
+    </div>
+
+    <script type="module" src="../js/auth/registrarse.js"></script>
+
+</body>
+</html>
