@@ -89,9 +89,9 @@ public class TareaService {
         );
 
 
-        tarea.setCompletada(
-                false
-        );
+        tarea.setCompletada(false);
+
+        tarea.setEliminada(false);
 
 
         tarea.setFechaLimite(
@@ -133,7 +133,7 @@ public class TareaService {
     public List<TareaRespuestaDTO> obtenerTareas(Long idUsuario){
 
 
-        return tareaRepository.findByUsuarioIdUsuario(idUsuario)
+        return tareaRepository.findByUsuarioIdUsuarioAndEliminadaFalse(idUsuario)
                 .stream()
                 .map(this::convertirDTO)
                 .collect(Collectors.toList());
@@ -153,7 +153,7 @@ public class TareaService {
 
 
         Tarea tarea =
-                tareaRepository.findById(id)
+                tareaRepository.findByIdTareaAndEliminadaFalse(id)
                         .orElseThrow(
                                 () -> new RecursoNoEncontradoException(
                                         "Tarea no encontrada"
@@ -238,7 +238,7 @@ public class TareaService {
 
 
         Tarea tarea =
-                tareaRepository.findById(id)
+                tareaRepository.findByIdTareaAndEliminadaFalse(id)
                         .orElseThrow(
                                 () -> new RecursoNoEncontradoException(
                                         "Tarea no encontrada"
@@ -246,7 +246,9 @@ public class TareaService {
                         );
 
 
-        tareaRepository.delete(tarea);
+        tarea.setEliminada(true);
+
+        tareaRepository.save(tarea);
 
     }
 
@@ -264,7 +266,7 @@ public class TareaService {
 
 
         Tarea tarea =
-                tareaRepository.findById(id)
+                tareaRepository.findByIdTareaAndEliminadaFalse(id)
                         .orElseThrow(
                                 () -> new RecursoNoEncontradoException(
                                         "Tarea no encontrada"

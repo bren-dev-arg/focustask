@@ -4,8 +4,11 @@ import com.example.backend.model.Tarea;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface TareaRepository extends JpaRepository<Tarea, Long> {
-    List<Tarea> findByUsuarioIdUsuario(Long idUsuario);
+    List<Tarea> findByUsuarioIdUsuarioAndEliminadaFalse(Long idUsuario);
+
+    Optional<Tarea> findByIdTareaAndEliminadaFalse(Long idTarea);
 }

@@ -21,6 +21,10 @@ public class Tarea {
     private Boolean completada = false;
 
 
+    @Column(nullable = false)
+    private Boolean eliminada = false;
+
+
     @Column(name = "fecha_limite")
     private LocalDate fechaLimite;
 
@@ -53,6 +57,7 @@ public class Tarea {
 
         this.titulo = titulo;
         this.completada = completada;
+        this.eliminada = false;
         this.fechaLimite = fechaLimite;
         this.usuario = usuario;
         this.categoria = categoria;
@@ -86,6 +91,14 @@ public class Tarea {
 
     public void setCompletada(Boolean completada) {
         this.completada = completada;
+    }
+
+    public Boolean getEliminada() {
+        return eliminada;
+    }
+
+    public void setEliminada(Boolean eliminada) {
+        this.eliminada = eliminada;
     }
 
 
