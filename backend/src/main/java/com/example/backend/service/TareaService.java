@@ -130,13 +130,10 @@ public class TareaService {
 
 
 
+    public List<TareaRespuestaDTO> obtenerTareas(Long idUsuario){
 
 
-
-    public List<TareaRespuestaDTO> obtenerTareas(){
-
-
-        return tareaRepository.findAll()
+        return tareaRepository.findByUsuarioIdUsuario(idUsuario)
                 .stream()
                 .map(this::convertirDTO)
                 .collect(Collectors.toList());

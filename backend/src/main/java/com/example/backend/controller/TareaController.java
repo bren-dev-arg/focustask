@@ -33,10 +33,11 @@ public class TareaController {
 
 
     @GetMapping
-    public ResponseEntity<List<TareaRespuestaDTO>> obtenerTareas(){
+    public ResponseEntity<List<TareaRespuestaDTO>> obtenerTareas(
+            @RequestParam Long idUsuario){
 
         return ResponseEntity.ok(
-                tareaService.obtenerTareas()
+                tareaService.obtenerTareas(idUsuario)
         );
 
     }

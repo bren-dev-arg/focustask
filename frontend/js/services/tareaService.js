@@ -3,36 +3,30 @@ const API_URL = "http://localhost:8080/api/tareas";
 
 export async function obtenerTareas(){
 
+    const idUsuario = localStorage.getItem("idUsuario");
 
     const respuesta = await fetch(
-        API_URL,
+        `${API_URL}?idUsuario=${idUsuario}`,
         {
             method: "GET",
-           headers:{
-           "Accept":"application/json"
-           }
+            headers:{
+                "Accept":"application/json"
+            }
         }
     );
 
-
-
     if(!respuesta.ok){
 
-    const mensaje = await respuesta.text();
+        const mensaje = await respuesta.text();
 
-    throw new Error(
-        mensaje
-    );
-
+        throw new Error(mensaje);
 
     }
 
-
-
     return await respuesta.json();
 
-
 }
+
 
 
 export async function crearTarea(tarea){
