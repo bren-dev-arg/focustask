@@ -230,12 +230,9 @@ body {
 }
 
 
-.icono-ojo,
-.icono-ojo2{
+.icono-ojo{
     font-size:22px;
     color:#909090;
-    width:auto;
-    height:auto;
 }
 
 #contrasena{
@@ -244,6 +241,19 @@ body {
 
 #confirmar-contrasena{
     padding-right:45px;
+}
+
+#contrasena,
+#confirmar-contrasena{
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+#contrasena::-ms-reveal,
+#contrasena::-ms-clear,
+#confirmar-contrasena::-ms-reveal,
+#confirmar-contrasena::-ms-clear{
+    display: none;
 }
 
 

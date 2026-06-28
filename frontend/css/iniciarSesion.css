@@ -180,3 +180,13 @@ body {
 #boton-ingresar:hover {
     background-color: #319B70; 
 }
+
+#clave-acceso::-ms-reveal,
+#clave-acceso::-ms-clear{
+    display: none;
+}
+
+#clave-acceso{
+    appearance: none;
+    -webkit-appearance: none;
+}

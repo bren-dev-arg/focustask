@@ -22,7 +22,7 @@ document.getElementById("boton-volver");
 const botonAlternar =
 document.getElementById("alternarClave");
 
-const iconoDerecho = document.querySelector( "#boton-password1 .material-symbols-rounded");
+const iconoDerecho = document.querySelector(".icono-derecho");
 
 botonAlternar.addEventListener(
     "click",
