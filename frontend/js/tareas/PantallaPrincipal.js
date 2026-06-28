@@ -26,6 +26,8 @@ let tareas = [];
 
 let filtroActual = "todas";
 
+let idTareaEditando = null;
+
 
 document.addEventListener(
     "DOMContentLoaded",
@@ -246,8 +248,14 @@ function configurarFormulario(){
         guardarTarea
     );
 
-}
+    document.getElementById(
+        "btnCancelar"
+    ).addEventListener(
+        "click",
+        cancelarEdicion
+    );
 
+}
 
 function obtenerDatosFormulario(){
 
@@ -290,13 +298,8 @@ function obtenerDatosFormulario(){
 
 async function guardarTarea(){
 
-    console.log("ENTRO A GUARDAR");
-
     const tarea =
     obtenerDatosFormulario();
-
-    console.log(tarea);
-
 
     const errorTitulo =
     validarTituloTarea(
@@ -352,9 +355,40 @@ async function guardarTarea(){
 
     try{
 
-        await crearTarea(
-            tarea
-        );
+        if(idTareaEditando){
+
+            await actualizarTarea(
+
+                idTareaEditando,
+
+                {
+
+                    titulo:
+                    tarea.titulo,
+
+                    fechaLimite:
+                    tarea.fechaLimite,
+
+                    idCategoria:
+                    tarea.idCategoria,
+
+                    idPrioridad:
+                    tarea.idPrioridad
+
+                }
+
+            );
+
+           cancelarEdicion();
+
+        }
+        else{
+
+            await crearTarea(
+                tarea
+            );
+
+        }
 
         limpiarFormulario();
 
@@ -363,16 +397,13 @@ async function guardarTarea(){
     }
     catch(error){
 
-        console.error(error);
-
         alert(
-            "No se pudo crear la tarea"
+            error.message
         );
 
     }
 
 }
-
 
 function limpiarFormulario(){
 
@@ -462,77 +493,81 @@ async function editarTarea(id){
 
     }
 
-    const titulo =
-    prompt(
-        "Título",
-        tarea.titulo
+    idTareaEditando = id;
+
+    document.getElementById(
+        "entradaTitulo"
+    ).value =
+    tarea.titulo;
+
+    document.getElementById(
+        "categoria"
+    ).value =
+    tarea.categoria.idCategoria;
+
+    document.getElementById(
+        "prioridad"
+    ).value =
+    tarea.prioridad.idPrioridad;
+
+    document.getElementById(
+        "vencimiento"
+    ).value =
+    tarea.fechaLimite || "";
+
+    document.getElementById(
+        "btnGuardar"
+    ).textContent =
+    "Actualizar tarea";
+
+    document.getElementById(
+        "btnCancelar"
+    ).style.display =
+    "inline-block";
+
+    document.getElementById(
+        "tituloFormulario"
+    ).textContent =
+    "Editar tarea";
+
+    document.getElementById(
+        "contenidoFormulario"
+    ).classList.add(
+        "abierto"
     );
 
-    if(
-        titulo === null ||
-        titulo.trim() === ""
-    ){
+    document.querySelector(
+    ".formulario-tarea"
+    ).scrollIntoView({
 
-        return;
+    behavior: "smooth"
 
-    }
-
-    const fecha =
-    prompt(
-        "Fecha (YYYY-MM-DD)",
-        tarea.fechaLimite || ""
-    );
-
-    const categoria =
-    prompt(
-        "Categoría (1=Estudio,2=Trabajo,3=Salud,4=Personal)",
-        tarea.categoria
-        ? tarea.categoria.idCategoria
-        : ""
-    );
-
-    const prioridad =
-    prompt(
-        "Prioridad (1=Alta,2=Media,3=Baja)",
-        tarea.prioridad
-        ? tarea.prioridad.idPrioridad
-        : ""
-    );
-
-    try{
-
-        await actualizarTarea(
-            id,
-            {
-                titulo:
-                titulo,
-
-                fechaLimite:
-                fecha || null,
-
-                idCategoria:
-                Number(categoria),
-
-                idPrioridad:
-                Number(prioridad)
-            }
-        );
-
-        await cargarTareas();
-
-    }
-    catch(error){
-
-        console.error(error);
-
-        alert(
-            "No se pudo actualizar la tarea"
-        );
-
-    }
+});
 
 }
 
+function cancelarEdicion(){
+
+    idTareaEditando = null;
+
+    limpiarFormulario();
+
+    document.getElementById(
+        "btnGuardar"
+    ).textContent =
+    "Guardar tarea";
+
+    document.getElementById(
+        "btnCancelar"
+    ).style.display =
+    "none";
+
+    document.getElementById(
+        "tituloFormulario"
+    ).textContent =
+    "Agregar tarea";
+
+}
 
 function configurarEventosTareas(){
 

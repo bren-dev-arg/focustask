@@ -134,11 +134,7 @@ export function validarTituloTarea(titulo){
 
 export function validarCategoria(idCategoria){
 
-    if(
-        idCategoria === "" ||
-        idCategoria === null ||
-        idCategoria === undefined
-    ){
+    if(!idCategoria){
 
         return "Seleccione una categoría";
 
@@ -149,14 +145,9 @@ export function validarCategoria(idCategoria){
 }
 
 
-
 export function validarPrioridad(idPrioridad){
 
-    if(
-        idPrioridad === "" ||
-        idPrioridad === null ||
-        idPrioridad === undefined
-    ){
+    if(!idPrioridad){
 
         return "Seleccione una prioridad";
 
@@ -170,24 +161,15 @@ export function validarPrioridad(idPrioridad){
 
 export function validarFecha(fecha){
 
-    if(fecha === ""){
+    if(!fecha){
 
         return "";
+
     }
 
-    const hoy = new Date();
+    const hoy = new Date().toISOString().split("T")[0];
 
-    hoy.setHours(
-        0,
-        0,
-        0,
-        0
-    );
-
-    const fechaIngresada =
-    new Date(fecha);
-
-    if(fechaIngresada < hoy){
+    if(fecha < hoy){
 
         return "La fecha no puede ser anterior al día actual";
 
