@@ -33,25 +33,38 @@
 }
 
 body {
-    font-family: 'Roboto', sans-serif;
-    background-color: #E5E9F0;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    min-height: 100vh;
-    padding: 40px 20px;
+
+    font-family:'Roboto',sans-serif;
+    background-color:#E5E9F0;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+
+    min-height:100vh;
+
+    padding:20px;
+
 }
 
 
 .contenedor-app {
-    width: 100%;
-    max-width: 414px;
-    background-color: var(--fondo-app);
-    border-radius: 40px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-    min-height: 800px;
-    overflow: hidden;
-    padding: 24px;
+
+    width:100%;
+    max-width:414px;
+
+    min-height:100vh;
+
+    background-color:var(--fondo-app);
+
+    border-radius:40px;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.1);
+
+    overflow:hidden;
+
+    padding:24px;
+
 }
 
 
@@ -408,4 +421,60 @@ body {
 .tarjeta-tarea.tarjeta-completada .titulo-tarea {
     text-decoration: line-through;
     color: var(--texto-gris);
+}
+
+
+.mensaje-general{
+
+    min-height:20px;
+
+    margin-top:10px;
+
+    text-align:center;
+
+    font-size:14px;
+
+    font-weight:700;
+
+}
+
+.mensaje-error{
+
+    color:#D32F2F;
+
+}
+
+.mensaje-exito{
+
+    color:#2E7D32;
+
+}
+
+@media (max-width:480px){
+
+    body{
+
+        padding:0;
+
+    }
+
+    .contenedor-app{
+
+        max-width:100%;
+        border-radius:0;
+        min-height:100vh;
+
+    }
+
+}
+
+
+@media (min-width:768px){
+
+    .contenedor-app{
+
+        max-width:414px;
+
+    }
+
 }

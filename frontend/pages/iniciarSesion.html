@@ -26,6 +26,7 @@
             <div class="grupo-campo">
                 <span class="material-symbols-outlined icono-izquierdo">mail</span>
                 <input type="email" id="correo-electronico" name="email" placeholder="Email" >
+                <p id="error-email" class="mensaje-error"></p>
             </div>
 
             <div class="grupo-campo">
@@ -34,11 +35,9 @@
                 <button  type="button" id="alternarClave" class="boton-password1">
                 <span class="material-symbols-outlined icono-derecho">visibility_off</span>
                 </button>
+                  <p id="error-contrasena" class="mensaje-error"></p>
             </div>
 
-            <div id="contenedor-recuperar">
-                <a href="#" id="enlace-recuperar">Recuperar Contraseña</a>
-            </div>
 
             <button type="submit" id="boton-ingresar">Login</button>
         </form>

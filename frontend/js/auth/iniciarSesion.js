@@ -24,6 +24,9 @@ document.getElementById("alternarClave");
 
 const iconoDerecho = document.querySelector(".icono-derecho");
 
+const errorEmail = document.getElementById("error-email");
+const errorContrasena = document.getElementById("error-contrasena");
+
 botonAlternar.addEventListener(
     "click",
     function(){
@@ -65,16 +68,25 @@ formulario.addEventListener(
 
         const contrasena = inputContrasena.value;
 
+       errorEmail.textContent = "";
+       errorContrasena.textContent = "";
 
         const error = validarInicioSesion(email,contrasena );
 
-        if(error){
+      if(error){
 
-            alert(error);
+    if(error.includes("email")){
+        errorEmail.textContent = error;
+    }
 
-            return;
+    if(error.includes("contraseña")){
+        errorContrasena.textContent = error;
+    }
 
-        }
+    return;
+
+
+}
 
 
         try{
@@ -85,13 +97,14 @@ formulario.addEventListener(
              
              window.location.href = "../pages/PantallaPrincipal.html";
         }
-        catch(error){
+       catch(error){
 
-           alert(error.message);
+    errorContrasena.textContent = error.message;
+    errorContrasena.className = "mensaje-error";
 
-           console.error(error);
-           
-        }
+    console.error(error);
+
+}
 
     }
 );

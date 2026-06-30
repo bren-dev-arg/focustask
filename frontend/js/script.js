@@ -7,10 +7,10 @@ function loginBtn(){
      window.location.href = "iniciarSesion.html";
 }
 
-function redirectToRegister(){
-     window.location.href = "registrarse.html";
+function redirectToRegister(e) {
+    e.preventDefault();
+    window.location.href = "registrarse.html";
 }
-
 
 
 loginButton.addEventListener("click",loginBtn);

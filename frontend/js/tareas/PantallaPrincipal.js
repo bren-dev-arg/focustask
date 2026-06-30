@@ -298,6 +298,8 @@ function obtenerDatosFormulario(){
 
 async function guardarTarea(){
 
+    limpiarMensaje();
+
     const tarea =
     obtenerDatosFormulario();
 
@@ -308,7 +310,7 @@ async function guardarTarea(){
 
     if(errorTitulo){
 
-        alert(errorTitulo);
+        mostrarMensaje(errorTitulo, "error");
 
         return;
 
@@ -321,7 +323,7 @@ async function guardarTarea(){
 
     if(errorCategoria){
 
-        alert(errorCategoria);
+       mostrarMensaje(errorCategoria, "error");
 
         return;
 
@@ -334,7 +336,7 @@ async function guardarTarea(){
 
     if(errorPrioridad){
 
-        alert(errorPrioridad);
+       mostrarMensaje(errorPrioridad, "error");
 
         return;
 
@@ -347,7 +349,7 @@ async function guardarTarea(){
 
     if(errorFecha){
 
-        alert(errorFecha);
+      mostrarMensaje(errorFecha, "error");
 
         return;
 
@@ -394,18 +396,19 @@ async function guardarTarea(){
 
         await cargarTareas();
 
+
     }
     catch(error){
 
-        alert(
-            error.message
-        );
+      mostrarMensaje(error.message, "error");
 
     }
 
 }
 
 function limpiarFormulario(){
+
+    limpiarMensaje();
 
     document.getElementById(
         "entradaTitulo"
@@ -441,6 +444,8 @@ async function cambiarEstadoTarea(id){
         );
 
         await cargarTareas();
+
+       
 
     }
     catch(error){
@@ -637,5 +642,27 @@ function configurarFecha(){
             year:"numeric"
         }
     );
+
+}
+
+
+function mostrarMensaje(texto, tipo){
+
+    const mensaje = document.getElementById("mensajeGeneral");
+
+    mensaje.textContent = texto;
+
+    mensaje.className = `mensaje-general mensaje-${tipo}`;
+
+}
+
+
+function limpiarMensaje(){
+
+    const mensaje = document.getElementById("mensajeGeneral");
+
+    mensaje.textContent = "";
+
+    mensaje.className = "mensaje-general";
 
 }

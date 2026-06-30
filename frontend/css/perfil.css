@@ -17,8 +17,9 @@ body{
 
 .contenedor-perfil{
 
-    width:360px;
-    height:800px;
+    width:90%;
+    max-width:360px;
+    min-height:800px;
 
     background:#F6F8FA;
 
@@ -101,7 +102,7 @@ body{
 
     margin-top:40px;
 
-    width:220px;
+    width:270px;
     height:50px;
 
     border:none;
@@ -120,4 +121,34 @@ body{
 .btn-cerrar:hover{
    background-color: #1d8d60;
    
+}
+
+@media (max-width:768px){
+
+    body{
+        padding:0;
+    }
+
+    .contenedor-perfil{
+
+        width:100%;
+        max-width:100%;
+        min-height:100vh;
+
+        border-radius:0;
+
+    }
+
+}
+
+
+@media (min-width:1200px){
+
+    .contenedor-perfil{
+
+         width:360px;
+        min-height:700px;
+
+    }
+
 }
