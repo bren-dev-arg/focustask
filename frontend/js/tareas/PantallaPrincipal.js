@@ -159,6 +159,7 @@ async function cargarTareas(){
         tareas =
         await obtenerTareas();
 
+        actualizarContadores();
         aplicarFiltro();
 
     }
@@ -203,6 +204,23 @@ function aplicarFiltro(){
     mostrarTareas(
         resultado
     );
+
+}
+
+function actualizarContadores(){
+
+    document.getElementById("contadorTodas").textContent =
+    tareas.length;
+
+    document.getElementById("contadorPendientes").textContent =
+    tareas.filter(
+        tarea => !tarea.completada
+    ).length;
+
+    document.getElementById("contadorCompletadas").textContent =
+    tareas.filter(
+        tarea => tarea.completada
+    ).length;
 
 }
 
