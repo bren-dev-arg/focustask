@@ -28,6 +28,8 @@ let filtroActual = "todas";
 
 let idTareaEditando = null;
 
+let idTareaEliminar = null;
+
 
 document.addEventListener(
     "DOMContentLoaded",
@@ -48,6 +50,8 @@ async function iniciarPantalla(){
     configurarAcordeon();
 
     configurarEventosTareas();
+
+    configurarModalEliminar();
 
     await cargarPerfilUsuario();
 
@@ -457,30 +461,13 @@ async function cambiarEstadoTarea(id){
 }
 
 
-async function borrarTarea(id){
+function borrarTarea(id){
 
-    if(
-        !confirm(
-            "¿Eliminar tarea?"
-        )
-    ){
+    idTareaEliminar = id;
 
-        return;
-
-    }
-
-    try{
-
-        await eliminarTarea(id);
-
-        await cargarTareas();
-
-    }
-    catch(error){
-
-        console.error(error);
-
-    }
+    document
+        .getElementById("modalEliminar")
+        .classList.add("abierto");
 
 }
 
@@ -621,6 +608,47 @@ function configurarEventosTareas(){
 
         }
     );
+
+}
+
+function configurarModalEliminar(){
+
+    const modal = document.getElementById("modalEliminar");
+
+    document.getElementById("btnCancelarEliminar")
+    .addEventListener("click", function(){
+
+        modal.classList.remove("abierto");
+
+        idTareaEliminar = null;
+
+    });
+
+    document.getElementById("btnConfirmarEliminar")
+    .addEventListener("click", async function(){
+
+        if(idTareaEliminar){
+
+            try{
+
+                await eliminarTarea(idTareaEliminar);
+
+                modal.classList.remove("abierto");
+
+                idTareaEliminar = null;
+
+                await cargarTareas();
+
+            }
+            catch(error){
+
+                console.error(error);
+
+            }
+
+        }
+
+    });
 
 }
 
