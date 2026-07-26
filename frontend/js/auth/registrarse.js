@@ -1,4 +1,4 @@
-import { 
+import {
     validarNombre,
     validarEmail,
     validarContrasena,
@@ -6,7 +6,8 @@ import {
 } from "../utils/validaciones.js";
 
 import {
-    registrarUsuario
+    registrarUsuario,
+    iniciarSesion
 } from "../services/usuarioService.js";
 
 
@@ -79,7 +80,7 @@ document.querySelector(
 
 
 
-function limpiarErrores(){
+function limpiarErrores() {
 
     errorNombre.textContent = "";
 
@@ -98,7 +99,7 @@ function limpiarErrores(){
 function mostrarError(
     elemento,
     mensaje
-){
+) {
 
     elemento.textContent = mensaje;
 
@@ -106,7 +107,7 @@ function mostrarError(
 
 
 
-function obtenerDatosFormulario(){
+function obtenerDatosFormulario() {
 
     return {
 
@@ -128,7 +129,7 @@ function obtenerDatosFormulario(){
 
 
 
-function validarFormulario(datos){
+function validarFormulario(datos) {
 
     limpiarErrores();
 
@@ -137,12 +138,12 @@ function validarFormulario(datos){
 
 
     const errorNombreTexto =
-    validarNombre(
-        datos.nombre
-    );
+        validarNombre(
+            datos.nombre
+        );
 
 
-    if(errorNombreTexto){
+    if (errorNombreTexto) {
 
         mostrarError(
             errorNombre,
@@ -156,12 +157,12 @@ function validarFormulario(datos){
 
 
     const errorEmailTexto =
-    validarEmail(
-        datos.email
-    );
+        validarEmail(
+            datos.email
+        );
 
 
-    if(errorEmailTexto){
+    if (errorEmailTexto) {
 
         mostrarError(
             errorEmail,
@@ -175,12 +176,12 @@ function validarFormulario(datos){
 
 
     const errorPasswordTexto =
-    validarContrasena(
-        datos.contrasena
-    );
+        validarContrasena(
+            datos.contrasena
+        );
 
 
-    if(errorPasswordTexto){
+    if (errorPasswordTexto) {
 
         mostrarError(
             errorContrasena,
@@ -194,13 +195,13 @@ function validarFormulario(datos){
 
 
     const errorConfirmacionTexto =
-    validarConfirmacionContrasena(
-        datos.contrasena,
-        datos.confirmar
-    );
+        validarConfirmacionContrasena(
+            datos.contrasena,
+            datos.confirmar
+        );
 
 
-    if(errorConfirmacionTexto){
+    if (errorConfirmacionTexto) {
 
         mostrarError(
             errorConfirmar,
@@ -219,11 +220,10 @@ function validarFormulario(datos){
 
 
 
-async function procesarRegistro(datos){
+async function procesarRegistro(datos) {
 
-    try{
+    try {
 
-        const usuario =
         await registrarUsuario({
 
             nombre:
@@ -238,23 +238,33 @@ async function procesarRegistro(datos){
         });
 
 
+        const respuesta =
+            await iniciarSesion(
+
+                datos.email,
+
+                datos.contrasena
+
+            );
+
+
         localStorage.setItem(
             "idUsuario",
-            usuario.idUsuario
+            respuesta.idUsuario
         );
 
 
         window.location.href =
-        "../pages/PantallaPrincipal.html";
+            "../pages/PantallaPrincipal.html";
 
     }
-    catch(error){
+    catch (error) {
 
         mensajeGeneral.textContent =
-        error.message;
+            error.message;
 
         mensajeGeneral.className =
-        "mensaje-general mensaje-error-general";
+            "mensaje-general mensaje-error-general";
 
         console.error(error);
 
@@ -264,44 +274,23 @@ async function procesarRegistro(datos){
 
 
 
-function mostrarMensajeExito(){
-
-    mensajeGeneral.textContent =
-    "Cuenta creada correctamente";
-
-
-    mensajeGeneral.className =
-    "mensaje-general mensaje-exito";
-
-
-    setTimeout(function(){
-
-        window.location.href =
-        "iniciarSesion.html";
-
-    },1500);
-
-}
-
-
-
 formulario.addEventListener(
     "submit",
-    async function(event){
+    async function (event) {
 
         event.preventDefault();
 
 
         const datosUsuario =
-        obtenerDatosFormulario();
+            obtenerDatosFormulario();
 
 
 
-        if(
+        if (
             validarFormulario(
                 datosUsuario
             )
-        ){
+        ) {
 
             await procesarRegistro(
                 datosUsuario
@@ -316,29 +305,29 @@ formulario.addEventListener(
 
 botonVerPassword.addEventListener(
     "click",
-    function(){
+    function () {
 
-        if(
+        if (
             inputContrasena.type ===
             "password"
-        ){
+        ) {
 
             inputContrasena.type =
-            "text";
+                "text";
 
 
             iconoOjo.textContent =
-            "visibility";
+                "visibility";
 
         }
-        else{
+        else {
 
             inputContrasena.type =
-            "password";
+                "password";
 
 
             iconoOjo.textContent =
-            "visibility_off";
+                "visibility_off";
 
         }
 
@@ -349,29 +338,29 @@ botonVerPassword.addEventListener(
 
 botonVerPassword2.addEventListener(
     "click",
-    function(){
+    function () {
 
-        if(
+        if (
             inputConfirmar.type ===
             "password"
-        ){
+        ) {
 
             inputConfirmar.type =
-            "text";
+                "text";
 
 
             iconoOjo2.textContent =
-            "visibility";
+                "visibility";
 
         }
-        else{
+        else {
 
             inputConfirmar.type =
-            "password";
+                "password";
 
 
             iconoOjo2.textContent =
-            "visibility_off";
+                "visibility_off";
 
         }
 
@@ -382,10 +371,10 @@ botonVerPassword2.addEventListener(
 
 botonVolver.addEventListener(
     "click",
-    function(){
+    function () {
 
         window.location.href =
-        "index.html";
+            "index.html";
 
     }
 );

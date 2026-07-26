@@ -6,7 +6,6 @@ import {
     iniciarSesion
 } from "../services/usuarioService.js";
 
-
 const formulario =
 document.getElementById("formulario-login");
 
@@ -22,101 +21,100 @@ document.getElementById("boton-volver");
 const botonAlternar =
 document.getElementById("alternarClave");
 
-const iconoDerecho = document.querySelector(".icono-derecho");
+const iconoDerecho =
+document.querySelector(".icono-derecho");
 
-const errorEmail = document.getElementById("error-email");
-const errorContrasena = document.getElementById("error-contrasena");
+const errorEmail =
+document.getElementById("error-email");
+
+const errorContrasena =
+document.getElementById("error-contrasena");
 
 botonAlternar.addEventListener(
     "click",
-    function(){
+    function () {
 
-        if(
-            inputContrasena.type ===
-            "password"
-        ){
+        if (inputContrasena.type === "password") {
 
-            inputContrasena.type =
-            "text";
+            inputContrasena.type = "text";
+            iconoDerecho.textContent = "visibility";
 
-            iconoDerecho.textContent =
-            "visibility";
+        } else {
 
-        }
-        else{
-
-            inputContrasena.type =
-            "password";
-
-            iconoDerecho.textContent =
-            "visibility_off";
+            inputContrasena.type = "password";
+            iconoDerecho.textContent = "visibility_off";
 
         }
 
     }
 );
 
-
-
 formulario.addEventListener(
     "submit",
-    async function(event){
+    async function (event) {
 
         event.preventDefault();
 
         const email = inputEmail.value.trim();
-
         const contrasena = inputContrasena.value;
 
-       errorEmail.textContent = "";
-       errorContrasena.textContent = "";
+        errorEmail.textContent = "";
+        errorContrasena.textContent = "";
 
-        const error = validarInicioSesion(email,contrasena );
+        const error =
+            validarInicioSesion(email, contrasena);
 
-      if(error){
+        if (error) {
 
-    if(error.includes("email")){
-        errorEmail.textContent = error;
-    }
+            if (error.includes("email")) {
+                errorEmail.textContent = error;
+            }
 
-    if(error.includes("contraseña")){
-        errorContrasena.textContent = error;
-    }
+            if (error.includes("contraseña")) {
+                errorContrasena.textContent = error;
+            }
 
-    return;
+            return;
 
-
-}
-
-
-        try{
-
-            const usuario = await iniciarSesion(  email, contrasena );
-
-             localStorage.setItem( "idUsuario", usuario.idUsuario);
-             
-             window.location.href = "../pages/PantallaPrincipal.html";
         }
-       catch(error){
 
-    errorContrasena.textContent = error.message;
-    errorContrasena.className = "mensaje-error";
+        try {
 
-    console.error(error);
+            const respuesta =
+                await iniciarSesion(
+                    email,
+                    contrasena
+                );
 
-}
+            localStorage.setItem(
+                "idUsuario",
+                respuesta.idUsuario
+            );
+
+            window.location.href =
+                "../pages/PantallaPrincipal.html";
+
+        } catch (error) {
+
+            errorContrasena.textContent =
+                error.message;
+
+            errorContrasena.className =
+                "mensaje-error";
+
+            console.error(error);
+
+        }
 
     }
 );
 
-
-
 botonVolver.addEventListener(
     "click",
-    function(){
+    function () {
 
         window.location.href =
-        "../pages/index.html";
+            "../pages/index.html";
 
     }
 );

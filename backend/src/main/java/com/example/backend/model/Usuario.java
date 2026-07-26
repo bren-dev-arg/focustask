@@ -1,6 +1,7 @@
 package com.example.backend.model;
 
 import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -12,26 +13,24 @@ public class Usuario {
     @Column(name = "id_usuario")
     private Long idUsuario;
 
-
     @Column(name = "nombre", length = 100, nullable = false)
     private String nombre;
-
 
     @Column(name = "email", length = 100, nullable = false, unique = true)
     private String email;
 
-
     @Column(name = "password_hash", length = 255, nullable = false)
     private String passwordHash;
-
 
     @Column(name = "fecha_registro", nullable = false)
     private LocalDateTime fechaRegistro;
 
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "id_rol", nullable = false)
+    private Rol rol;
 
     public Usuario() {
     }
-
 
     public Long getIdUsuario() {
         return idUsuario;
@@ -41,7 +40,6 @@ public class Usuario {
         this.idUsuario = idUsuario;
     }
 
-
     public String getNombre() {
         return nombre;
     }
@@ -49,7 +47,6 @@ public class Usuario {
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
-
 
     public String getEmail() {
         return email;
@@ -59,7 +56,6 @@ public class Usuario {
         this.email = email;
     }
 
-
     public String getPasswordHash() {
         return passwordHash;
     }
@@ -68,12 +64,19 @@ public class Usuario {
         this.passwordHash = passwordHash;
     }
 
-
     public LocalDateTime getFechaRegistro() {
         return fechaRegistro;
     }
 
     public void setFechaRegistro(LocalDateTime fechaRegistro) {
         this.fechaRegistro = fechaRegistro;
+    }
+
+    public Rol getRol() {
+        return rol;
+    }
+
+    public void setRol(Rol rol) {
+        this.rol = rol;
     }
 }

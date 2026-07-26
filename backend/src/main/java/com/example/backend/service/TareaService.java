@@ -1,250 +1,125 @@
 package com.example.backend.service;
 
 import com.example.backend.dto.*;
+import com.example.backend.exception.RecursoNoEncontradoException;
+import com.example.backend.mapper.TareaMapper;
 import com.example.backend.model.*;
 import com.example.backend.repository.*;
 import org.springframework.stereotype.Service;
-import com.example.backend.exception.RecursoNoEncontradoException;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
-
 @Service
 public class TareaService {
 
-
     private final TareaRepository tareaRepository;
-
-    private final UsuarioRepository usuarioRepository;
-
     private final CategoriaRepository categoriaRepository;
-
     private final PrioridadRepository prioridadRepository;
-
-
+    private final TareaMapper tareaMapper;
 
     public TareaService(
             TareaRepository tareaRepository,
-            UsuarioRepository usuarioRepository,
             CategoriaRepository categoriaRepository,
-            PrioridadRepository prioridadRepository
+            PrioridadRepository prioridadRepository,
+            TareaMapper tareaMapper
     ) {
 
         this.tareaRepository = tareaRepository;
-        this.usuarioRepository = usuarioRepository;
         this.categoriaRepository = categoriaRepository;
         this.prioridadRepository = prioridadRepository;
-
+        this.tareaMapper = tareaMapper;
     }
 
+    public TareaRespuestaDTO crearTarea(
+            TareaDTO dto,
+            Usuario usuario
+    ) {
 
+        Categoria categoria = categoriaRepository.findById(dto.getIdCategoria())
+                .orElseThrow(() ->
+                        new RecursoNoEncontradoException("Categoria no encontrada")
+                );
 
+        Prioridad prioridad = prioridadRepository.findById(dto.getIdPrioridad())
+                .orElseThrow(() ->
+                        new RecursoNoEncontradoException("Prioridad no encontrada")
+                );
 
+        Tarea tarea = tareaMapper.toEntity(dto);
 
-    public TareaRespuestaDTO crearTarea(TareaDTO dto){
+        tarea.setUsuario(usuario);
+        tarea.setCategoria(categoria);
+        tarea.setPrioridad(prioridad);
 
+        Tarea guardada = tareaRepository.save(tarea);
 
-        Usuario usuario =
-                usuarioRepository.findById(
-                                dto.getIdUsuario()
-                        )
-                        .orElseThrow(
-                                () -> new RecursoNoEncontradoException(
-                                        "Usuario no encontrado"
-                                )
-                        );
-
-
-
-        Categoria categoria =
-                categoriaRepository.findById(
-                                dto.getIdCategoria()
-                        )
-                        .orElseThrow(
-                                () -> new RecursoNoEncontradoException(
-                                        "Categoria no encontrada"
-                                )
-                        );
-
-
-
-        Prioridad prioridad =
-                prioridadRepository.findById(
-                                dto.getIdPrioridad()
-                        )
-                        .orElseThrow(
-                                () -> new RecursoNoEncontradoException(
-                                        "Prioridad no encontrada"
-                                )
-                        );
-
-
-
-        Tarea tarea = new Tarea();
-
-
-        tarea.setTitulo(
-                dto.getTitulo()
-        );
-
-
-        tarea.setCompletada(false);
-
-        tarea.setEliminada(false);
-
-
-        tarea.setFechaLimite(
-                dto.getFechaLimite()
-        );
-
-
-        tarea.setUsuario(
-                usuario
-        );
-
-
-        tarea.setCategoria(
-                categoria
-        );
-
-
-        tarea.setPrioridad(
-                prioridad
-        );
-
-
-
-        Tarea guardada =
-                tareaRepository.save(tarea);
-
-
-
-        return convertirDTO(
-                guardada
-        );
-
+        return tareaMapper.toDTO(guardada);
     }
 
+    public List<TareaRespuestaDTO> obtenerTareas(
+            Usuario usuario
+    ) {
 
-
-
-
-    public List<TareaRespuestaDTO> obtenerTareas(Long idUsuario){
-
-
-        return tareaRepository.findByUsuarioIdUsuarioAndEliminadaFalse(idUsuario)
+        return tareaRepository
+                .findByUsuarioIdUsuarioAndEliminadaFalse(usuario.getIdUsuario())
                 .stream()
-                .map(this::convertirDTO)
+                .map(tareaMapper::toDTO)
                 .collect(Collectors.toList());
 
     }
 
-
-
-
-
-
-
     public TareaRespuestaDTO actualizarTarea(
             Long id,
-            TareaActualizarDTO dto
-    ){
+            TareaActualizarDTO dto,
+            Usuario usuario
+    ) {
 
+        Tarea tarea = tareaRepository
+                .findByIdTareaAndUsuarioAndEliminadaFalse(id, usuario)
+                .orElseThrow(() ->
+                        new RecursoNoEncontradoException("Tarea no encontrada")
+                );
 
-        Tarea tarea =
-                tareaRepository.findByIdTareaAndEliminadaFalse(id)
-                        .orElseThrow(
-                                () -> new RecursoNoEncontradoException(
-                                        "Tarea no encontrada"
-                                )
-                        );
+        tarea.setTitulo(dto.getTitulo());
+        tarea.setFechaLimite(dto.getFechaLimite());
 
+        if (dto.getIdCategoria() != null) {
 
+            Categoria categoria = categoriaRepository.findById(dto.getIdCategoria())
+                    .orElseThrow(() ->
+                            new RecursoNoEncontradoException("Categoria no encontrada")
+                    );
 
-        tarea.setTitulo(
-                dto.getTitulo()
-        );
-
-
-        tarea.setFechaLimite(
-                dto.getFechaLimite()
-        );
-
-
-        if(dto.getIdCategoria() != null){
-
-
-            Categoria categoria =
-                    categoriaRepository.findById(
-                                    dto.getIdCategoria()
-                            )
-                            .orElseThrow(
-                                    () -> new RecursoNoEncontradoException(
-                                            "Categoria no encontrada"
-                                    )
-                            );
-
-
-            tarea.setCategoria(
-                    categoria
-            );
-
+            tarea.setCategoria(categoria);
         }
 
+        if (dto.getIdPrioridad() != null) {
 
+            Prioridad prioridad = prioridadRepository.findById(dto.getIdPrioridad())
+                    .orElseThrow(() ->
+                            new RecursoNoEncontradoException("Prioridad no encontrada")
+                    );
 
-        if(dto.getIdPrioridad() != null){
-
-
-            Prioridad prioridad =
-                    prioridadRepository.findById(
-                                    dto.getIdPrioridad()
-                            )
-                            .orElseThrow(
-                                    () -> new RecursoNoEncontradoException(
-                                            "Prioridad no encontrada"
-                                    )
-                            );
-
-
-            tarea.setPrioridad(
-                    prioridad
-            );
-
+            tarea.setPrioridad(prioridad);
         }
 
+        Tarea actualizada = tareaRepository.save(tarea);
 
-
-        Tarea actualizada =
-                tareaRepository.save(tarea);
-
-
-
-        return convertirDTO(
-                actualizada
-        );
+        return tareaMapper.toDTO(actualizada);
 
     }
 
+    public void eliminarTarea(
+            Long id,
+            Usuario usuario
+    ) {
 
-
-
-
-
-
-
-    public void eliminarTarea(Long id){
-
-
-        Tarea tarea =
-                tareaRepository.findByIdTareaAndEliminadaFalse(id)
-                        .orElseThrow(
-                                () -> new RecursoNoEncontradoException(
-                                        "Tarea no encontrada"
-                                )
-                        );
-
+        Tarea tarea = tareaRepository
+                .findByIdTareaAndUsuarioAndEliminadaFalse(id, usuario)
+                .orElseThrow(() ->
+                        new RecursoNoEncontradoException("Tarea no encontrada")
+                );
 
         tarea.setEliminada(true);
 
@@ -252,122 +127,24 @@ public class TareaService {
 
     }
 
-
-
-
-
-
-
-
     public TareaRespuestaDTO cambiarEstado(
             Long id,
-            Boolean completada
-    ){
+            Boolean completada,
+            Usuario usuario
+    ) {
 
+        Tarea tarea = tareaRepository
+                .findByIdTareaAndUsuarioAndEliminadaFalse(id, usuario)
+                .orElseThrow(() ->
+                        new RecursoNoEncontradoException("Tarea no encontrada")
+                );
 
-        Tarea tarea =
-                tareaRepository.findByIdTareaAndEliminadaFalse(id)
-                        .orElseThrow(
-                                () -> new RecursoNoEncontradoException(
-                                        "Tarea no encontrada"
-                                )
-                        );
+        tarea.setCompletada(completada);
 
-
-        tarea.setCompletada(
-                completada
-        );
-
-
-        return convertirDTO(
+        return tareaMapper.toDTO(
                 tareaRepository.save(tarea)
         );
 
     }
-
-
-
-
-
-
-
-
-
-    private TareaRespuestaDTO convertirDTO(
-            Tarea tarea
-    ){
-
-
-        TareaRespuestaDTO dto =
-                new TareaRespuestaDTO();
-
-
-
-        dto.setIdTarea(
-                tarea.getIdTarea()
-        );
-
-
-        dto.setTitulo(
-                tarea.getTitulo()
-        );
-
-
-        dto.setCompletada(
-                tarea.getCompletada()
-        );
-
-
-        dto.setFechaLimite(
-                tarea.getFechaLimite()
-        );
-
-
-
-        CategoriaRespuestaDTO categoriaDTO =
-                new CategoriaRespuestaDTO();
-
-
-        categoriaDTO.setIdCategoria(
-                tarea.getCategoria().getIdCategoria()
-        );
-
-
-        categoriaDTO.setNombreCategoria(
-                tarea.getCategoria().getNombreCategoria()
-        );
-
-
-        dto.setCategoria(
-                categoriaDTO
-        );
-
-
-
-
-        PrioridadRespuestaDTO prioridadDTO =
-                new PrioridadRespuestaDTO();
-
-
-        prioridadDTO.setIdPrioridad(
-                tarea.getPrioridad().getIdPrioridad()
-        );
-
-
-        prioridadDTO.setNivel(
-                tarea.getPrioridad().getNivel()
-        );
-
-
-        dto.setPrioridad(
-                prioridadDTO
-        );
-
-
-
-        return dto;
-
-    }
-
 
 }

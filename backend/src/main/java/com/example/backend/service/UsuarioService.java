@@ -1,30 +1,64 @@
 package com.example.backend.service;
 
 import com.example.backend.dto.LoginDTO;
+import com.example.backend.dto.LoginRespuestaDTO;
+import com.example.backend.dto.UsuarioActualizarDTO;
 import com.example.backend.dto.UsuarioRegistroDTO;
-import com.example.backend.model.Usuario;
-import com.example.backend.repository.UsuarioRepository;
-import org.springframework.stereotype.Service;
 import com.example.backend.exception.RecursoNoEncontradoException;
-import com.example.backend.exception.CredencialesIncorrectasException;
+import com.example.backend.mapper.UsuarioMapper;
+import com.example.backend.model.Rol;
+import com.example.backend.model.Usuario;
+import com.example.backend.repository.RolRepository;
+import com.example.backend.repository.UsuarioRepository;
+import com.example.backend.security.JwtService;
+
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.Optional;
+
 
 @Service
 public class UsuarioService {
 
+
     private final UsuarioRepository usuarioRepository;
+    private final RolRepository rolRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
+    private final AuthenticationManager authenticationManager;
+    private final UsuarioMapper usuarioMapper;
 
 
-    public UsuarioService(UsuarioRepository usuarioRepository) {
+
+    public UsuarioService(
+            UsuarioRepository usuarioRepository,
+            RolRepository rolRepository,
+            PasswordEncoder passwordEncoder,
+            JwtService jwtService,
+            AuthenticationManager authenticationManager,
+            UsuarioMapper usuarioMapper
+    ) {
+
         this.usuarioRepository = usuarioRepository;
+        this.rolRepository = rolRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
+        this.authenticationManager = authenticationManager;
+        this.usuarioMapper = usuarioMapper;
+
     }
 
 
-    public Usuario registrarUsuario(UsuarioRegistroDTO dto) {
 
-        if(usuarioRepository.findByEmail(dto.getEmail()).isPresent()){
+    public Usuario registrarUsuario(
+            UsuarioRegistroDTO dto
+    ) {
+
+
+        if (usuarioRepository.findByEmail(dto.getEmail()).isPresent()) {
 
             throw new RuntimeException(
                     "El email ya está registrado"
@@ -32,23 +66,31 @@ public class UsuarioService {
 
         }
 
-        Usuario usuario = new Usuario();
 
-        usuario.setNombre(
-                dto.getNombre()
-        );
+        Rol rol = rolRepository.findByNombre("USER")
+                .orElseThrow(() ->
+                        new RecursoNoEncontradoException(
+                                "Rol USER no encontrado"
+                        )
+                );
 
-        usuario.setEmail(
-                dto.getEmail()
-        );
+
+        Usuario usuario = usuarioMapper.toEntity(dto);
+
 
         usuario.setPasswordHash(
-                dto.getContrasena()
+                passwordEncoder.encode(
+                        dto.getContrasena()
+                )
         );
 
+
         usuario.setFechaRegistro(
-               LocalDateTime.now()
+                LocalDateTime.now()
         );
+
+
+        usuario.setRol(rol);
 
 
         return usuarioRepository.save(usuario);
@@ -56,48 +98,54 @@ public class UsuarioService {
     }
 
 
-    public Usuario iniciarSesion(LoginDTO dto) {
-
-        Optional<Usuario> usuario =
-                usuarioRepository.findByEmail(
-                        dto.getEmail()
-                );
 
 
-        if(usuario.isEmpty()){
 
-            throw new RecursoNoEncontradoException(
-                    "Usuario no encontrado"
-            );
-
-        }
+    public LoginRespuestaDTO iniciarSesion(
+            LoginDTO dto
+    ) {
 
 
-        Usuario usuarioEncontrado =
-                usuario.get();
+        authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(
+                        dto.getEmail(),
+                        dto.getContrasena()
+                )
+        );
 
 
-        if(!usuarioEncontrado.getPasswordHash()
-                .equals(dto.getContrasena())){
+        Usuario usuario =
+                usuarioRepository.findByEmail(dto.getEmail())
+                        .orElseThrow(() ->
+                                new RecursoNoEncontradoException(
+                                        "Usuario no encontrado"
+                                )
+                        );
 
 
-            throw new CredencialesIncorrectasException(
-                    "Contraseña incorrecta"
-            );
-
-        }
+        String token =
+                jwtService.generateToken(usuario);
 
 
-        return usuarioEncontrado;
+        return new LoginRespuestaDTO(
+                token,
+                usuario.getIdUsuario()
+        );
 
     }
 
 
-    public Usuario obtenerPerfil(Long idUsuario){
+
+
+
+    public Usuario obtenerPerfil(
+            Long idUsuario
+    ) {
+
 
         return usuarioRepository.findById(idUsuario)
-                .orElseThrow(
-                        () -> new RecursoNoEncontradoException(
+                .orElseThrow(() ->
+                        new RecursoNoEncontradoException(
                                 "Usuario no encontrado"
                         )
                 );
@@ -105,27 +153,29 @@ public class UsuarioService {
     }
 
 
+
+
+
     public Usuario actualizarPerfil(
             Long idUsuario,
-            Usuario usuarioActualizado
-    ){
+            UsuarioActualizarDTO dto
+    ) {
+
 
         Usuario usuario =
                 obtenerPerfil(idUsuario);
 
 
+
         usuario.setNombre(
-                usuarioActualizado.getNombre()
+                dto.getNombre()
         );
 
-
-        usuario.setEmail(
-                usuarioActualizado.getEmail()
-        );
 
 
         return usuarioRepository.save(usuario);
 
     }
+
 
 }

@@ -1,108 +1,107 @@
-const API_URL ="http://localhost:8080/api/usuarios";
+const API_URL = "http://localhost:8080/api/usuarios";
 
+function obtenerToken() {
+    return localStorage.getItem("token");
+}
 
+function headersAuth() {
+    return {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${obtenerToken()}`
+    };
+}
 
-export async function registrarUsuario(usuario){
+export async function registrarUsuario(usuario) {
 
     const respuesta =
-    await fetch(
-        API_URL,
-        {
-            method: "POST",
+        await fetch(
+            `${API_URL}/registro`,
+            {
+                method: "POST",
 
-            headers: {
-                "Content-Type":
-                "application/json"
-            },
+                headers: {
+                    "Content-Type": "application/json"
+                },
 
-            body: JSON.stringify(
-                usuario
-            )
-        }
-    );
+                body: JSON.stringify(usuario)
+            }
+        );
 
+    if (!respuesta.ok) {
 
-    if(!respuesta.ok){
-
-         const mensaje = await respuesta.text();
+        const mensaje = await respuesta.text();
 
         throw new Error(
-             mensaje
+            mensaje
         );
 
     }
 
-
     return await respuesta.json();
 
 }
-
-
 
 export async function iniciarSesion(
     email,
     contrasena
-){
+) {
 
     const respuesta =
-    await fetch(
-        `${API_URL}/login`,
-        {
-            method: "POST",
+        await fetch(
+            `${API_URL}/login`,
+            {
+                method: "POST",
 
-            headers: {
-                "Content-Type":
-                "application/json"
-            },
+                headers: {
+                    "Content-Type": "application/json"
+                },
 
-            body: JSON.stringify({
+                body: JSON.stringify({
 
-                email:
-                email,
+                    email,
+                    contrasena
 
-                contrasena:
-                contrasena
+                })
+            }
+        );
 
-            })
+    if (!respuesta.ok) {
 
-        }
-    );
-
-
-    if(!respuesta.ok){
+        const mensaje =
+            await respuesta.text();
 
         throw new Error(
-            "Credenciales incorrectas"
+            mensaje
         );
 
     }
 
+    const datos =
+        await respuesta.json();
 
-    return await respuesta.json();
+    localStorage.setItem(
+        "token",
+        datos.token
+    );
+
+    return datos;
 
 }
 
-
-
-export async function obtenerPerfil(
-    idUsuario
-){
+export async function obtenerPerfil() {
 
     const respuesta =
-    await fetch(
-        `${API_URL}/${idUsuario}`,
-        {
-            method: "GET",
+        await fetch(
+            `${API_URL}/perfil`,
+            {
+                method: "GET",
 
-            headers:{
-                "Accept":
-                "application/json"
+                headers:
+                    headersAuth()
             }
-        }
-    );
+        );
 
-
-    if(!respuesta.ok){
+    if (!respuesta.ok) {
 
         throw new Error(
             "Error obteniendo perfil"
@@ -110,45 +109,47 @@ export async function obtenerPerfil(
 
     }
 
+    return await respuesta.json();
+
+}
+
+export async function actualizarPerfil(
+    usuario
+) {
+
+    const respuesta =
+        await fetch(
+            `${API_URL}/perfil`,
+            {
+                method: "PUT",
+
+                headers:
+                    headersAuth(),
+
+                body:
+                    JSON.stringify(usuario)
+            }
+        );
+
+    if (!respuesta.ok) {
+
+        const mensaje =
+            await respuesta.text();
+
+        throw new Error(
+            mensaje
+        );
+
+    }
 
     return await respuesta.json();
 
 }
 
+export function cerrarSesion() {
 
-
-export async function actualizarPerfil(
-    idUsuario,
-    usuario
-){
-
-    const respuesta =
-    await fetch(
-        `${API_URL}/${idUsuario}`,
-        {
-            method: "PUT",
-
-            headers:{
-                "Content-Type":
-                "application/json"
-            },
-
-            body: JSON.stringify(
-                usuario
-            )
-        }
+    localStorage.removeItem(
+        "token"
     );
-
-
-    if(!respuesta.ok){
-
-        throw new Error(
-            "Error actualizando perfil"
-        );
-
-    }
-
-
-    return await respuesta.json();
 
 }

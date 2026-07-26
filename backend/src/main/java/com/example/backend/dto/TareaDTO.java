@@ -4,27 +4,31 @@ import java.time.LocalDate;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+
 public class TareaDTO {
+
 
     @NotBlank
     private String titulo;
 
-    private Boolean completada;
 
     private LocalDate fechaLimite;
 
-    @NotNull
-    private Long idUsuario;
 
     @NotNull
     private Long idCategoria;
+
 
     @NotNull
     private Long idPrioridad;
 
 
+
+
     public TareaDTO() {
     }
+
+
 
 
     public String getTitulo() {
@@ -37,14 +41,6 @@ public class TareaDTO {
     }
 
 
-    public Boolean getCompletada() {
-        return completada;
-    }
-
-
-    public void setCompletada(Boolean completada) {
-        this.completada = completada;
-    }
 
 
     public LocalDate getFechaLimite() {
@@ -57,14 +53,6 @@ public class TareaDTO {
     }
 
 
-    public Long getIdUsuario() {
-        return idUsuario;
-    }
-
-
-    public void setIdUsuario(Long idUsuario) {
-        this.idUsuario = idUsuario;
-    }
 
 
     public Long getIdCategoria() {
@@ -75,6 +63,8 @@ public class TareaDTO {
     public void setIdCategoria(Long idCategoria) {
         this.idCategoria = idCategoria;
     }
+
+
 
 
     public Long getIdPrioridad() {

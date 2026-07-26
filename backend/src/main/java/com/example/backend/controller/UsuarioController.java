@@ -1,53 +1,58 @@
 package com.example.backend.controller;
 
 import com.example.backend.dto.LoginDTO;
+import com.example.backend.dto.LoginRespuestaDTO;
+import com.example.backend.dto.UsuarioActualizarDTO;
 import com.example.backend.dto.UsuarioRegistroDTO;
+import com.example.backend.dto.UsuarioRespuestaDTO;
+import com.example.backend.exception.RecursoNoEncontradoException;
 import com.example.backend.model.Usuario;
+import com.example.backend.repository.UsuarioRepository;
 import com.example.backend.service.UsuarioService;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+
 import jakarta.validation.Valid;
 
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/usuarios")
 @CrossOrigin(origins = "*")
 public class UsuarioController {
 
-
     private final UsuarioService usuarioService;
-
+    private final UsuarioRepository usuarioRepository;
 
     public UsuarioController(
-            UsuarioService usuarioService
-    ){
-
+            UsuarioService usuarioService,
+            UsuarioRepository usuarioRepository
+    ) {
         this.usuarioService = usuarioService;
-
+        this.usuarioRepository = usuarioRepository;
     }
 
+    @PostMapping("/registro")
+    public ResponseEntity<UsuarioRespuestaDTO> registrarUsuario(
+            @Valid @RequestBody UsuarioRegistroDTO dto
+    ) {
 
+        Usuario usuario = usuarioService.registrarUsuario(dto);
 
-
-    @PostMapping
-    public ResponseEntity<Usuario> registrarUsuario(
-            @Valid  @RequestBody UsuarioRegistroDTO dto
-    ){
-
-        return ResponseEntity.ok(
-                usuarioService.registrarUsuario(dto)
+        UsuarioRespuestaDTO respuesta = new UsuarioRespuestaDTO(
+                usuario.getIdUsuario(),
+                usuario.getNombre(),
+                usuario.getEmail(),
+                usuario.getRol().getNombre()
         );
 
+        return ResponseEntity.ok(respuesta);
     }
 
-
-
-
-
     @PostMapping("/login")
-    public ResponseEntity<Usuario> iniciarSesion(
+    public ResponseEntity<LoginRespuestaDTO> iniciarSesion(
             @Valid @RequestBody LoginDTO dto
-    ){
+    ) {
 
         return ResponseEntity.ok(
                 usuarioService.iniciarSesion(dto)
@@ -55,42 +60,59 @@ public class UsuarioController {
 
     }
 
+    @GetMapping("/perfil")
+    public ResponseEntity<UsuarioRespuestaDTO> obtenerPerfil(
+            Authentication authentication
+    ) {
 
+        Usuario usuario = obtenerUsuarioAutenticado(authentication);
 
-
-
-
-    @GetMapping("/{id}")
-    public ResponseEntity<Usuario> obtenerPerfil(
-            @PathVariable Long id
-    ){
-
-        return ResponseEntity.ok(
-                usuarioService.obtenerPerfil(id)
+        UsuarioRespuestaDTO respuesta = new UsuarioRespuestaDTO(
+                usuario.getIdUsuario(),
+                usuario.getNombre(),
+                usuario.getEmail(),
+                usuario.getRol().getNombre()
         );
+
+        return ResponseEntity.ok(respuesta);
 
     }
 
+    @PutMapping("/perfil")
+    public ResponseEntity<UsuarioRespuestaDTO> actualizarPerfil(
+            Authentication authentication,
+            @Valid @RequestBody UsuarioActualizarDTO dto
+    ) {
 
+        Usuario usuarioActual = obtenerUsuarioAutenticado(authentication);
 
-
-
-
-
-    @PutMapping("/{id}")
-    public ResponseEntity<Usuario> actualizarPerfil(
-            @PathVariable Long id,
-            @RequestBody Usuario usuario
-    ){
-
-        return ResponseEntity.ok(
-                usuarioService.actualizarPerfil(
-                        id,
-                        usuario
-                )
+        Usuario usuarioActualizado = usuarioService.actualizarPerfil(
+                usuarioActual.getIdUsuario(),
+                dto
         );
+
+        UsuarioRespuestaDTO respuesta = new UsuarioRespuestaDTO(
+                usuarioActualizado.getIdUsuario(),
+                usuarioActualizado.getNombre(),
+                usuarioActualizado.getEmail(),
+                usuarioActualizado.getRol().getNombre()
+        );
+
+        return ResponseEntity.ok(respuesta);
 
     }
 
+    private Usuario obtenerUsuarioAutenticado(
+            Authentication authentication
+    ) {
+
+        return usuarioRepository.findByEmail(authentication.getName())
+                .orElseThrow(() ->
+                        new RecursoNoEncontradoException(
+                                "Usuario no encontrado"
+                        )
+                );
+
+    }
 
 }

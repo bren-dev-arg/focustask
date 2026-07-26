@@ -4,10 +4,13 @@ import com.example.backend.dto.EstadoTareaDTO;
 import com.example.backend.dto.TareaActualizarDTO;
 import com.example.backend.dto.TareaDTO;
 import com.example.backend.dto.TareaRespuestaDTO;
+import com.example.backend.model.Usuario;
+import com.example.backend.repository.UsuarioRepository;
 import com.example.backend.service.TareaService;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,23 +24,53 @@ public class TareaController {
 
     private final TareaService tareaService;
 
+    private final UsuarioRepository usuarioRepository;
+
+
 
     public TareaController(
-            TareaService tareaService
+            TareaService tareaService,
+            UsuarioRepository usuarioRepository
     ){
 
         this.tareaService = tareaService;
+        this.usuarioRepository = usuarioRepository;
 
     }
 
 
 
+
+    private Usuario obtenerUsuarioAutenticado(
+            Authentication authentication
+    ){
+
+        return usuarioRepository.findByEmail(
+                        authentication.getName()
+                )
+                .orElseThrow(
+                        () -> new RuntimeException(
+                                "Usuario no encontrado"
+                        )
+                );
+
+    }
+
+
+
+
+
     @GetMapping
     public ResponseEntity<List<TareaRespuestaDTO>> obtenerTareas(
-            @RequestParam Long idUsuario){
+            Authentication authentication
+    ){
+
+        Usuario usuario =
+                obtenerUsuarioAutenticado(authentication);
+
 
         return ResponseEntity.ok(
-                tareaService.obtenerTareas(idUsuario)
+                tareaService.obtenerTareas(usuario)
         );
 
     }
@@ -46,13 +79,22 @@ public class TareaController {
 
 
 
+
     @PostMapping
     public ResponseEntity<TareaRespuestaDTO> crearTarea(
-            @Valid  @RequestBody TareaDTO dto
+            @Valid @RequestBody TareaDTO dto,
+            Authentication authentication
     ){
 
+        Usuario usuario =
+                obtenerUsuarioAutenticado(authentication);
+
+
         return ResponseEntity.ok(
-                tareaService.crearTarea(dto)
+                tareaService.crearTarea(
+                        dto,
+                        usuario
+                )
         );
 
     }
@@ -66,13 +108,19 @@ public class TareaController {
     @PutMapping("/{id}")
     public ResponseEntity<TareaRespuestaDTO> actualizarTarea(
             @PathVariable Long id,
-            @Valid @RequestBody TareaActualizarDTO dto
+            @Valid @RequestBody TareaActualizarDTO dto,
+            Authentication authentication
     ){
+
+        Usuario usuario =
+                obtenerUsuarioAutenticado(authentication);
+
 
         return ResponseEntity.ok(
                 tareaService.actualizarTarea(
                         id,
-                        dto
+                        dto,
+                        usuario
                 )
         );
 
@@ -84,12 +132,22 @@ public class TareaController {
 
 
 
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminarTarea(
-            @PathVariable Long id
+            @PathVariable Long id,
+            Authentication authentication
     ){
 
-        tareaService.eliminarTarea(id);
+        Usuario usuario =
+                obtenerUsuarioAutenticado(authentication);
+
+
+        tareaService.eliminarTarea(
+                id,
+                usuario
+        );
+
 
         return ResponseEntity.noContent().build();
 
@@ -101,16 +159,23 @@ public class TareaController {
 
 
 
+
     @PatchMapping("/{id}/estado")
     public ResponseEntity<TareaRespuestaDTO> cambiarEstado(
             @PathVariable Long id,
-            @RequestBody EstadoTareaDTO dto
+            @RequestBody EstadoTareaDTO dto,
+            Authentication authentication
     ){
+
+        Usuario usuario =
+                obtenerUsuarioAutenticado(authentication);
+
 
         return ResponseEntity.ok(
                 tareaService.cambiarEstado(
                         id,
-                        dto.getCompletada()
+                        dto.getCompletada(),
+                        usuario
                 )
         );
 
