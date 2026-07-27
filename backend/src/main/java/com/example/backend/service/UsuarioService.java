@@ -19,10 +19,8 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
-
 @Service
 public class UsuarioService {
-
 
     private final UsuarioRepository usuarioRepository;
     private final RolRepository rolRepository;
@@ -30,7 +28,6 @@ public class UsuarioService {
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
     private final UsuarioMapper usuarioMapper;
-
 
 
     public UsuarioService(
@@ -48,15 +45,12 @@ public class UsuarioService {
         this.jwtService = jwtService;
         this.authenticationManager = authenticationManager;
         this.usuarioMapper = usuarioMapper;
-
     }
-
 
 
     public Usuario registrarUsuario(
             UsuarioRegistroDTO dto
     ) {
-
 
         if (usuarioRepository.findByEmail(dto.getEmail()).isPresent()) {
 
@@ -99,12 +93,9 @@ public class UsuarioService {
 
 
 
-
-
     public LoginRespuestaDTO iniciarSesion(
             LoginDTO dto
     ) {
-
 
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
@@ -136,12 +127,9 @@ public class UsuarioService {
 
 
 
-
-
     public Usuario obtenerPerfil(
             Long idUsuario
     ) {
-
 
         return usuarioRepository.findById(idUsuario)
                 .orElseThrow(() ->
@@ -154,17 +142,13 @@ public class UsuarioService {
 
 
 
-
-
     public Usuario actualizarPerfil(
             Long idUsuario,
             UsuarioActualizarDTO dto
     ) {
 
-
         Usuario usuario =
                 obtenerPerfil(idUsuario);
-
 
 
         usuario.setNombre(
@@ -172,10 +156,13 @@ public class UsuarioService {
         );
 
 
+        usuario.setApellido(
+                dto.getApellido()
+        );
+
 
         return usuarioRepository.save(usuario);
 
     }
-
 
 }

@@ -19,6 +19,10 @@ const inputNombre =
 document.getElementById("nombre");
 
 
+const inputApellido =
+document.getElementById("apellido");
+
+
 const inputEmail =
 document.getElementById("email");
 
@@ -34,6 +38,10 @@ document.getElementById("confirmar-contrasena");
 
 const errorNombre =
 document.getElementById("error-nombre");
+
+
+const errorApellido =
+document.getElementById("error-apellido");
 
 
 const errorEmail =
@@ -80,9 +88,11 @@ document.querySelector(
 
 
 
-function limpiarErrores() {
+function limpiarErrores(){
 
     errorNombre.textContent = "";
+
+    errorApellido.textContent = "";
 
     errorEmail.textContent = "";
 
@@ -96,10 +106,7 @@ function limpiarErrores() {
 
 
 
-function mostrarError(
-    elemento,
-    mensaje
-) {
+function mostrarError(elemento, mensaje){
 
     elemento.textContent = mensaje;
 
@@ -107,18 +114,25 @@ function mostrarError(
 
 
 
-function obtenerDatosFormulario() {
+function obtenerDatosFormulario(){
 
     return {
 
         nombre:
         inputNombre.value.trim(),
 
+
+        apellido:
+        inputApellido.value.trim(),
+
+
         email:
         inputEmail.value.trim(),
 
+
         contrasena:
         inputContrasena.value,
+
 
         confirmar:
         inputConfirmar.value
@@ -129,9 +143,11 @@ function obtenerDatosFormulario() {
 
 
 
-function validarFormulario(datos) {
+
+function validarFormulario(datos){
 
     limpiarErrores();
+
 
     let valido = true;
 
@@ -143,11 +159,24 @@ function validarFormulario(datos) {
         );
 
 
-    if (errorNombreTexto) {
+    if(errorNombreTexto){
 
         mostrarError(
             errorNombre,
             errorNombreTexto
+        );
+
+        valido = false;
+
+    }
+
+
+
+    if(!datos.apellido){
+
+        mostrarError(
+            errorApellido,
+            "El apellido es obligatorio"
         );
 
         valido = false;
@@ -162,7 +191,7 @@ function validarFormulario(datos) {
         );
 
 
-    if (errorEmailTexto) {
+    if(errorEmailTexto){
 
         mostrarError(
             errorEmail,
@@ -181,7 +210,7 @@ function validarFormulario(datos) {
         );
 
 
-    if (errorPasswordTexto) {
+    if(errorPasswordTexto){
 
         mostrarError(
             errorContrasena,
@@ -201,7 +230,7 @@ function validarFormulario(datos) {
         );
 
 
-    if (errorConfirmacionTexto) {
+    if(errorConfirmacionTexto){
 
         mostrarError(
             errorConfirmar,
@@ -220,22 +249,31 @@ function validarFormulario(datos) {
 
 
 
-async function procesarRegistro(datos) {
 
-    try {
+async function procesarRegistro(datos){
+
+    try{
+
 
         await registrarUsuario({
 
             nombre:
             datos.nombre,
 
+
+            apellido:
+            datos.apellido,
+
+
             email:
             datos.email,
+
 
             contrasena:
             datos.contrasena
 
         });
+
 
 
         const respuesta =
@@ -248,25 +286,32 @@ async function procesarRegistro(datos) {
             );
 
 
+
         localStorage.setItem(
             "idUsuario",
             respuesta.idUsuario
         );
 
 
+
         window.location.href =
             "../pages/PantallaPrincipal.html";
 
+
     }
-    catch (error) {
+    catch(error){
+
 
         mensajeGeneral.textContent =
             error.message;
 
+
         mensajeGeneral.className =
             "mensaje-general mensaje-error-general";
 
+
         console.error(error);
+
 
     }
 
@@ -274,11 +319,15 @@ async function procesarRegistro(datos) {
 
 
 
+
+
 formulario.addEventListener(
     "submit",
-    async function (event) {
+    async function(event){
+
 
         event.preventDefault();
+
 
 
         const datosUsuario =
@@ -286,11 +335,11 @@ formulario.addEventListener(
 
 
 
-        if (
+        if(
             validarFormulario(
                 datosUsuario
             )
-        ) {
+        ){
 
             await procesarRegistro(
                 datosUsuario
@@ -298,80 +347,83 @@ formulario.addEventListener(
 
         }
 
+
     }
 );
+
+
 
 
 
 botonVerPassword.addEventListener(
     "click",
-    function () {
+    function(){
 
-        if (
-            inputContrasena.type ===
-            "password"
-        ) {
 
-            inputContrasena.type =
-                "text";
+        if(
+            inputContrasena.type === "password"
+        ){
 
+            inputContrasena.type = "text";
 
             iconoOjo.textContent =
                 "visibility";
 
         }
-        else {
+        else{
 
-            inputContrasena.type =
-                "password";
-
+            inputContrasena.type = "password";
 
             iconoOjo.textContent =
                 "visibility_off";
 
         }
 
+
     }
 );
+
+
+
 
 
 
 botonVerPassword2.addEventListener(
     "click",
-    function () {
+    function(){
 
-        if (
-            inputConfirmar.type ===
-            "password"
-        ) {
 
-            inputConfirmar.type =
-                "text";
+        if(
+            inputConfirmar.type === "password"
+        ){
 
+            inputConfirmar.type = "text";
 
             iconoOjo2.textContent =
                 "visibility";
 
         }
-        else {
+        else{
 
-            inputConfirmar.type =
-                "password";
-
+            inputConfirmar.type = "password";
 
             iconoOjo2.textContent =
                 "visibility_off";
 
         }
 
+
     }
 );
 
 
 
+
+
+
 botonVolver.addEventListener(
     "click",
-    function () {
+    function(){
 
         window.location.href =
             "index.html";

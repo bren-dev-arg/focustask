@@ -1,6 +1,11 @@
 import {
-    obtenerPerfil
+    obtenerPerfil,
+    actualizarPerfil,
+    cerrarSesion as cerrarSesionService
 } from "../services/usuarioService.js";
+
+
+let usuarioActual = null;
 
 
 document.addEventListener(
@@ -9,7 +14,8 @@ document.addEventListener(
 );
 
 
-async function iniciarPerfil(){
+
+async function iniciarPerfil() {
 
     configurarEventos();
 
@@ -18,58 +24,51 @@ async function iniciarPerfil(){
 }
 
 
-function configurarEventos(){
 
-    const btnVolver =
-    document.getElementById(
-        "btnVolver"
+function configurarEventos() {
+
+
+    document
+        .getElementById("btnVolver")
+        .addEventListener(
+            "click",
+            volverPantallaPrincipal
+        );
+
+
+    document
+        .getElementById("btnCerrarSesion")
+        .addEventListener(
+            "click",
+            cerrarSesion
+        );
+
+
+    configurarEdicion(
+        "Nombre",
+        "nombre"
     );
 
-    const btnCerrarSesion =
-    document.getElementById(
-        "btnCerrarSesion"
-    );
 
-
-    btnVolver.addEventListener(
-        "click",
-        volverPantallaPrincipal
-    );
-
-
-    btnCerrarSesion.addEventListener(
-        "click",
-        cerrarSesion
+    configurarEdicion(
+        "Apellido",
+        "apellido"
     );
 
 }
 
 
-async function cargarPerfil(){
 
-    const idUsuario =
-    localStorage.getItem(
-        "idUsuario"
-    );
+async function cargarPerfil() {
 
-    if(!idUsuario){
+    try {
 
-        window.location.href =
-        "index.html";
+        usuarioActual =
+            await obtenerPerfil();
 
-        return;
-
-    }
-
-    try{
-
-        const usuario =
-        await obtenerPerfil(
-            idUsuario
-        );
 
         mostrarUsuario(
-            usuario
+            usuarioActual
         );
 
     }
@@ -85,53 +84,300 @@ async function cargarPerfil(){
 }
 
 
+
+
 function mostrarUsuario(usuario){
 
-    const nombreUsuario =
-    document.getElementById(
-        "nombreUsuario"
-    );
 
-    const emailUsuario =
-    document.getElementById(
-        "emailUsuario"
-    );
-
-    const avatarPerfil =
     document.getElementById(
         "avatarPerfil"
+    ).textContent =
+        usuario.nombre
+            .charAt(0)
+            .toUpperCase();
+
+
+
+    document.getElementById(
+        "nombreCompleto"
+    ).textContent =
+        `${usuario.nombre} ${usuario.apellido}`;
+
+
+
+    document.getElementById(
+        "emailUsuario"
+    ).textContent =
+        usuario.email;
+
+
+
+    document.getElementById(
+        "textoNombre"
+    ).textContent =
+        usuario.nombre;
+
+
+
+    document.getElementById(
+        "textoApellido"
+    ).textContent =
+        usuario.apellido;
+
+
+
+    document.getElementById(
+        "textoEmail"
+    ).textContent =
+        usuario.email;
+
+}
+
+
+
+
+
+function configurarEdicion(
+    campoVisible,
+    propiedad
+){
+
+
+    const texto =
+        document.getElementById(
+            `texto${campoVisible}`
+        );
+
+
+    const input =
+        document.getElementById(
+            `input${campoVisible}`
+        );
+
+
+    const editar =
+        document.getElementById(
+            `editar${campoVisible}`
+        );
+
+
+    const guardar =
+        document.getElementById(
+            `guardar${campoVisible}`
+        );
+
+
+    const cancelar =
+        document.getElementById(
+            `cancelar${campoVisible}`
+        );
+
+
+
+    editar.addEventListener(
+        "click",
+        function(){
+
+
+            input.value =
+                usuarioActual[propiedad];
+
+
+            texto.classList.add(
+                "oculto"
+            );
+
+
+            input.classList.remove(
+                "oculto"
+            );
+
+
+            editar.classList.add(
+                "oculto"
+            );
+
+
+            guardar.classList.remove(
+                "oculto"
+            );
+
+
+            cancelar.classList.remove(
+                "oculto"
+            );
+
+
+            input.focus();
+
+        }
     );
 
 
-    nombreUsuario.textContent =
-    usuario.nombre;
 
 
-    emailUsuario.textContent =
-    usuario.email;
+
+    cancelar.addEventListener(
+        "click",
+        function(){
 
 
-    avatarPerfil.textContent =
-    usuario.nombre
-        .charAt(0)
-        .toUpperCase();
+            texto.classList.remove(
+                "oculto"
+            );
+
+
+            input.classList.add(
+                "oculto"
+            );
+
+
+            editar.classList.remove(
+                "oculto"
+            );
+
+
+            guardar.classList.add(
+                "oculto"
+            );
+
+
+            cancelar.classList.add(
+                "oculto"
+            );
+
+        }
+    );
+
+
+
+
+
+    guardar.addEventListener(
+        "click",
+        async function(){
+
+
+            const nuevoValor =
+                input.value.trim();
+
+
+
+            if(!nuevoValor){
+
+                alert(
+                    "El campo no puede estar vacío"
+                );
+
+                return;
+
+            }
+
+
+
+            const datos = {
+
+                nombre:
+                    usuarioActual.nombre,
+
+                apellido:
+                    usuarioActual.apellido
+
+            };
+
+
+
+            datos[propiedad] =
+                nuevoValor;
+
+
+
+            try {
+
+
+                usuarioActual =
+                    await actualizarPerfil(
+                        datos
+                    );
+
+
+                mostrarUsuario(
+                    usuarioActual
+                );
+
+
+
+                texto.classList.remove(
+                    "oculto"
+                );
+
+
+                input.classList.add(
+                    "oculto"
+                );
+
+
+                editar.classList.remove(
+                    "oculto"
+                );
+
+
+                guardar.classList.add(
+                    "oculto"
+                );
+
+
+                cancelar.classList.add(
+                    "oculto"
+                );
+
+
+            }
+            catch(error){
+
+                console.error(
+                    "Error actualizando:",
+                    error
+                );
+
+
+                alert(
+                    error.message
+                );
+
+            }
+
+        }
+    );
 
 }
+
+
+
+
 
 
 function volverPantallaPrincipal(){
 
     window.location.href =
-    "PantallaPrincipal.html";
+        "PantallaPrincipal.html";
 
 }
 
 
+
+
 function cerrarSesion(){
 
-    localStorage.clear();
+    cerrarSesionService();
+
+
+    localStorage.removeItem(
+        "idUsuario"
+    );
+
 
     window.location.href =
-    "index.html";
+        "index.html";
 
 }

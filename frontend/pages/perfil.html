@@ -3,12 +3,20 @@
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Perfil - FocusTask</title>
+    <title>Perfil - FocusTask</title>
 
-<link rel="stylesheet" href="../css/perfil.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"/>
+
+    <link rel="stylesheet" href="../css/perfil.css">
 
 </head>
 
@@ -17,24 +25,166 @@
 <div class="contenedor-perfil">
 
     <button
-    id="btnVolver"
-    class="btn-volver">
+        id="btnVolver"
+        class="btn-volver">
 
-        ←
+        <span class="material-symbols-rounded">
+            arrow_back_ios_new
+        </span>
 
     </button>
 
-    <div class="avatar-grande"
-    id="avatarPerfil"></div>
 
-    <h2 id="nombreUsuario">
-    </h2>
+    <div
+        class="avatar-grande"
+        id="avatarPerfil">
+    </div>
 
-    <p id="emailUsuario"> </p>
+
+    <h2 id="nombreCompleto"></h2>
+
+    <p id="emailUsuario"></p>
+
+
     
+
+    <div class="item-perfil">
+
+        <span class="titulo-item">
+            Nombre
+        </span>
+
+        <div class="contenido-item">
+
+            <span
+                id="textoNombre"
+                class="valor-item">
+            </span>
+
+            <input
+                type="text"
+                id="inputNombre"
+                class="input-edicion oculto">
+
+            <button
+                id="editarNombre"
+                class="btn-icono"
+                type="button">
+
+                <span class="material-symbols-rounded">
+                    edit
+                </span>
+
+            </button>
+
+            <button
+                id="guardarNombre"
+                class="btn-icono oculto"
+                type="button">
+
+                <span class="material-symbols-rounded">
+                    check
+                </span>
+
+            </button>
+
+            <button
+                id="cancelarNombre"
+                class="btn-icono oculto"
+                type="button">
+
+                <span class="material-symbols-rounded">
+                    close
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+   
+
+    <div class="item-perfil">
+
+        <span class="titulo-item">
+            Apellido
+        </span>
+
+        <div class="contenido-item">
+
+            <span
+                id="textoApellido"
+                class="valor-item">
+            </span>
+
+            <input
+                type="text"
+                id="inputApellido"
+                class="input-edicion oculto">
+
+            <button
+                id="editarApellido"
+                class="btn-icono"
+                type="button">
+
+                <span class="material-symbols-rounded">
+                    edit
+                </span>
+
+            </button>
+
+            <button
+                id="guardarApellido"
+                class="btn-icono oculto"
+                type="button">
+
+                <span class="material-symbols-rounded">
+                    check
+                </span>
+
+            </button>
+
+            <button
+                id="cancelarApellido"
+                class="btn-icono oculto"
+                type="button">
+
+                <span class="material-symbols-rounded">
+                    close
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+   
+
+    <div class="item-perfil">
+
+        <span class="titulo-item">
+            Correo electrónico
+        </span>
+
+        <div class="contenido-item">
+
+            <span
+                id="textoEmail"
+                class="valor-item">
+            </span>
+
+        </div>
+
+    </div>
+
+
     <button
-    id="btnCerrarSesion"
-    class="btn-cerrar">
+        id="btnCerrarSesion"
+        class="btn-cerrar">
 
         Cerrar sesión
 

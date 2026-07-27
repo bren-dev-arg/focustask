@@ -1,35 +1,60 @@
 const API_URL = "http://localhost:8080/api/usuarios";
 
+
 function obtenerToken() {
-    return localStorage.getItem("token");
+
+    return localStorage.getItem(
+        "token"
+    );
+
 }
+
+
 
 function headersAuth() {
+
     return {
+
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${obtenerToken()}`
+
+        "Authorization": 
+            `Bearer ${obtenerToken()}`
+
     };
+
 }
 
+
+
 export async function registrarUsuario(usuario) {
+
 
     const respuesta =
         await fetch(
             `${API_URL}/registro`,
             {
+
                 method: "POST",
 
                 headers: {
+
                     "Content-Type": "application/json"
+
                 },
 
-                body: JSON.stringify(usuario)
+                body:
+                    JSON.stringify(usuario)
+
             }
         );
 
+
     if (!respuesta.ok) {
 
-        const mensaje = await respuesta.text();
+
+        const mensaje =
+            await respuesta.text();
+
 
         throw new Error(
             mensaje
@@ -37,38 +62,54 @@ export async function registrarUsuario(usuario) {
 
     }
 
+
     return await respuesta.json();
 
 }
+
+
+
+
 
 export async function iniciarSesion(
     email,
     contrasena
 ) {
 
+
     const respuesta =
         await fetch(
             `${API_URL}/login`,
             {
+
                 method: "POST",
 
                 headers: {
+
                     "Content-Type": "application/json"
+
                 },
 
-                body: JSON.stringify({
+                body:
+                    JSON.stringify({
 
-                    email,
-                    contrasena
+                        email,
 
-                })
+                        contrasena
+
+                    })
+
             }
         );
 
+
+
     if (!respuesta.ok) {
+
 
         const mensaje =
             await respuesta.text();
+
 
         throw new Error(
             mensaje
@@ -76,32 +117,54 @@ export async function iniciarSesion(
 
     }
 
+
+
     const datos =
         await respuesta.json();
+
+
 
     localStorage.setItem(
         "token",
         datos.token
     );
 
+
+    localStorage.setItem(
+        "idUsuario",
+        datos.idUsuario
+    );
+
+
+
     return datos;
 
 }
 
+
+
+
+
 export async function obtenerPerfil() {
+
 
     const respuesta =
         await fetch(
             `${API_URL}/perfil`,
             {
+
                 method: "GET",
 
                 headers:
                     headersAuth()
+
             }
         );
 
+
+
     if (!respuesta.ok) {
+
 
         throw new Error(
             "Error obteniendo perfil"
@@ -109,32 +172,47 @@ export async function obtenerPerfil() {
 
     }
 
+
+
     return await respuesta.json();
 
 }
+
+
+
+
 
 export async function actualizarPerfil(
     usuario
 ) {
 
+
     const respuesta =
         await fetch(
             `${API_URL}/perfil`,
             {
+
                 method: "PUT",
 
                 headers:
                     headersAuth(),
 
+
                 body:
                     JSON.stringify(usuario)
+
             }
         );
 
+
+
     if (!respuesta.ok) {
+
 
         const mensaje =
             await respuesta.text();
+
+
 
         throw new Error(
             mensaje
@@ -142,14 +220,26 @@ export async function actualizarPerfil(
 
     }
 
+
+
     return await respuesta.json();
 
 }
 
+
+
+
+
 export function cerrarSesion() {
+
 
     localStorage.removeItem(
         "token"
+    );
+
+
+    localStorage.removeItem(
+        "idUsuario"
     );
 
 }
