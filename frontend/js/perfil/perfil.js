@@ -210,6 +210,17 @@ function configurarEdicion(
 
             input.focus();
 
+            input.addEventListener(
+              "input",
+               function(){
+
+                input.classList.remove(
+                 "input-error"
+                 );
+
+    }
+);
+
         }
     );
 
@@ -263,16 +274,13 @@ function configurarEdicion(
 
 
 
-            if(!nuevoValor){
+          if(!nuevoValor){
 
-                alert(
-                    "El campo no puede estar vacío"
-                );
+        input.classList.add("input-error");
 
-                return;
+            return;
 
-            }
-
+          }
 
 
             const datos = {

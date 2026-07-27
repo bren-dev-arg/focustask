@@ -340,6 +340,15 @@ body{
 }
 
 
+.input-error{
+
+    border:2px solid #e74c3c;
+
+    background:#fff5f5;
+
+}
+
+
 
 @media(max-width:768px){
 

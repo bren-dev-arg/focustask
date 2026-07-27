@@ -250,13 +250,14 @@ body {
 }
 
 .entrada-fecha {
-    width: 100%;
+    width: 99%;
     color: transparent;
 }
 
 .entrada-fecha:focus, 
 .entrada-fecha:valid {
     color: var(--texto-negro);
+  
 }
 
 .marcador-fecha {
@@ -269,6 +270,7 @@ body {
     color: var(--texto-gris);
     pointer-events: none;
 }
+
 
 .entrada-fecha:focus ~ .marcador-fecha,
 .entrada-fecha:valid ~ .marcador-fecha {
@@ -364,7 +366,11 @@ body {
     align-items: center;
     justify-content: space-between;
     box-shadow: 0 4px 10px rgba(0,0,0,0.01);
+    transition: 
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
+
 
 .tarea-izquierda {
     display: flex;
@@ -541,6 +547,7 @@ body {
 
 }
 
+
 .btn-modal{
 
     flex:1;
@@ -559,8 +566,12 @@ body {
 
 .btn-modal.cancelar{
 
-    background:#ECECEC;
+    background:#e6e5e5;
 
+}
+
+.btn-modal.cancelar:hover{
+    background:#c3c2c2;
 }
 
 .btn-modal.eliminar{
@@ -569,6 +580,38 @@ body {
 
     color:white;
 
+}
+
+.btn-modal.eliminar:hover{
+background:#e5221f;
+}
+
+.estado-vacio{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 20px;
+}
+
+.estado-vacio img{
+    width:200px;
+    height:200px;
+    margin-bottom:20px;
+}
+
+.estado-vacio h3{
+    font-size:22px;
+    color:#807f7f; 
+    margin:0 0 8px;
+    font-weight:600;
+}
+
+.estado-vacio p{
+    font-size:16px;
+    color:#4e4e4e; 
+    margin:0;
 }
 
 @media (max-width:480px){

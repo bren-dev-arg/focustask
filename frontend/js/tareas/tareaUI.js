@@ -146,13 +146,11 @@ function crearTarjetaTarea(
 
 
 
-    fecha.textContent =
-    tarea.fechaLimite
-    ?
-    tarea.fechaLimite
-    :
-    "";
-
+if (tarea.fechaLimite) {
+    fecha.textContent = tarea.fechaLimite;
+} else {
+    fecha.style.display = "none";
+}
 
 
 
@@ -337,14 +335,15 @@ export function mostrarListaVacia(){
 
 
 
-    contenedor.innerHTML = `
-
-        <p class="mensaje-vacio">
-            No tienes tareas todavía
-        </p>
-
+     contenedor.innerHTML = `
+        <div class="estado-vacio">
+            <img src="../assets/images/sin-tarea.png" alt="Sin tarea">
+            <h3>No hay tareas todavía</h3>
+            <p>Crea una tarea para comenzar</p>
+        </div>
     `;
-
-
-
+   
 }
+
+
+
