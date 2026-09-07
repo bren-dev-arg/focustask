@@ -344,11 +344,17 @@ body{
 
     border:2px solid #e74c3c;
 
-    background:#fff5f5;
+    background:#fdfcfc;
 
 }
 
-
+.mensaje-error {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    font-size: 13px;
+    color:#e74c3c
+}
 
 @media(max-width:768px){
 

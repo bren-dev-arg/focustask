@@ -72,7 +72,7 @@ async function cargarPerfil() {
         );
 
     }
-    catch(error){
+    catch(error) {
 
         console.error(
             "Error cargando perfil:",
@@ -86,7 +86,7 @@ async function cargarPerfil() {
 
 
 
-function mostrarUsuario(usuario){
+function mostrarUsuario(usuario) {
 
 
     document.getElementById(
@@ -140,7 +140,7 @@ function mostrarUsuario(usuario){
 function configurarEdicion(
     campoVisible,
     propiedad
-){
+) {
 
 
     const texto =
@@ -176,11 +176,14 @@ function configurarEdicion(
 
     editar.addEventListener(
         "click",
-        function(){
+        function() {
 
 
             input.value =
                 usuarioActual[propiedad];
+
+
+            limpiarError(input);
 
 
             texto.classList.add(
@@ -210,27 +213,25 @@ function configurarEdicion(
 
             input.focus();
 
-            input.addEventListener(
-              "input",
-               function(){
+        }
+    );
 
-                input.classList.remove(
-                 "input-error"
-                 );
 
-    }
-);
+
+    input.addEventListener(
+        "input",
+        function() {
+
+            limpiarError(input);
 
         }
     );
 
 
 
-
-
     cancelar.addEventListener(
         "click",
-        function(){
+        function() {
 
 
             texto.classList.remove(
@@ -257,6 +258,9 @@ function configurarEdicion(
                 "oculto"
             );
 
+
+            limpiarError(input);
+
         }
     );
 
@@ -266,7 +270,7 @@ function configurarEdicion(
 
     guardar.addEventListener(
         "click",
-        async function(){
+        async function() {
 
 
             const nuevoValor =
@@ -274,13 +278,53 @@ function configurarEdicion(
 
 
 
-          if(!nuevoValor){
+            // Validación de campo vacío
+            if (!nuevoValor) {
 
-        input.classList.add("input-error");
+                mostrarError(
+                    input,
+                    `El ${propiedad} no puede estar vacío`
+                );
 
-            return;
+                return;
 
-          }
+            }
+
+
+
+            // Validación de cantidad de caracteres
+            if (
+                nuevoValor.length < 3 ||
+                nuevoValor.length > 50
+            ) {
+
+                mostrarError(
+                    input,
+                    `El ${propiedad} debe tener entre 3 y 50 caracteres`
+                );
+
+                return;
+
+            }
+
+
+
+            // Validación de letras, espacios, tildes y ñ
+            const patron =
+                /^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$/;
+
+
+            if (!patron.test(nuevoValor)) {
+
+                mostrarError(
+                    input,
+                    `El ${propiedad} solo puede contener letras`
+                );
+
+                return;
+
+            }
+
 
 
             const datos = {
@@ -301,7 +345,6 @@ function configurarEdicion(
 
 
             try {
-
 
                 usuarioActual =
                     await actualizarPerfil(
@@ -340,8 +383,10 @@ function configurarEdicion(
                 );
 
 
+                limpiarError(input);
+
             }
-            catch(error){
+            catch(error) {
 
                 console.error(
                     "Error actualizando:",
@@ -349,7 +394,8 @@ function configurarEdicion(
                 );
 
 
-                alert(
+                mostrarError(
+                    input,
                     error.message
                 );
 
@@ -362,10 +408,73 @@ function configurarEdicion(
 
 
 
+function mostrarError(input, mensaje) {
+
+    input.classList.add(
+        "input-error"
+    );
 
 
+    const itemPerfil =
+        input.closest(".item-perfil");
 
-function volverPantallaPrincipal(){
+
+    let mensajeError =
+        itemPerfil.querySelector(
+            ".mensaje-error"
+        );
+
+
+    if (!mensajeError) {
+
+        mensajeError =
+            document.createElement(
+                "small"
+            );
+
+        mensajeError.classList.add(
+            "mensaje-error"
+        );
+
+        itemPerfil.appendChild(
+            mensajeError
+        );
+
+    }
+
+
+    mensajeError.textContent =
+        mensaje;
+}
+
+
+function limpiarError(input) {
+
+    input.classList.remove(
+        "input-error"
+    );
+
+
+    const itemPerfil =
+        input.closest(".item-perfil");
+
+
+    const mensajeError =
+        itemPerfil.querySelector(
+            ".mensaje-error"
+        );
+
+
+    if (mensajeError) {
+
+        mensajeError.remove();
+
+    }
+
+}
+
+
+function volverPantallaPrincipal() {
 
     window.location.href =
         "PantallaPrincipal.html";
@@ -375,17 +484,13 @@ function volverPantallaPrincipal(){
 
 
 
-function cerrarSesion(){
+function cerrarSesion() {
 
     cerrarSesionService();
-
-
-    localStorage.removeItem(
-        "idUsuario"
-    );
 
 
     window.location.href =
         "index.html";
 
 }
+
