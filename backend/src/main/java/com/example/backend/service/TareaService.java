@@ -7,6 +7,7 @@ import com.example.backend.model.*;
 import com.example.backend.repository.*;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -35,6 +36,7 @@ public class TareaService {
             TareaDTO dto,
             Usuario usuario
     ) {
+        validarFechaLimite(dto.getFechaLimite());
 
         Categoria categoria = categoriaRepository.findById(dto.getIdCategoria())
                 .orElseThrow(() ->
@@ -74,6 +76,7 @@ public class TareaService {
             TareaActualizarDTO dto,
             Usuario usuario
     ) {
+        validarFechaLimite(dto.getFechaLimite());
 
         Tarea tarea = tareaRepository
                 .findByIdTareaAndUsuarioAndEliminadaFalse(id, usuario)
@@ -146,5 +149,28 @@ public class TareaService {
         );
 
     }
+
+    private void validarFechaLimite(LocalDate fecha) {
+
+        if (fecha == null) {
+            return;
+        }
+
+        LocalDate hoy = LocalDate.now();
+        LocalDate fechaMaxima = hoy.plusYears(1);
+
+        if (fecha.isBefore(hoy)) {
+            throw new IllegalArgumentException(
+                    "La fecha límite no puede ser anterior a hoy"
+            );
+        }
+
+        if (fecha.isAfter(fechaMaxima)) {
+            throw new IllegalArgumentException(
+                    "La fecha límite no puede superar un año desde hoy"
+            );
+        }
+    }
+
 
 }

@@ -28,46 +28,50 @@ function headersAuth() {
 
 export async function registrarUsuario(usuario) {
 
-
     const respuesta =
         await fetch(
             `${API_URL}/registro`,
             {
-
                 method: "POST",
 
                 headers: {
-
                     "Content-Type": "application/json"
-
                 },
 
                 body:
                     JSON.stringify(usuario)
-
             }
         );
 
 
+    const texto =
+        await respuesta.text();
+
+
     if (!respuesta.ok) {
 
+        try {
 
-        const mensaje =
-            await respuesta.text();
+            const datos =
+                JSON.parse(texto);
 
+            throw new Error(
+                datos.mensaje || "Error al registrar usuario"
+            );
 
-        throw new Error(
-            mensaje
-        );
+        } catch (error) {
 
+            if (error instanceof SyntaxError) {
+                throw new Error(texto);
+            }
+
+            throw error;
+        }
     }
 
 
-    return await respuesta.json();
-
+    return JSON.parse(texto);
 }
-
-
 
 
 

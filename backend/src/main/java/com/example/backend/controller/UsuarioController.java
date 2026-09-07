@@ -5,6 +5,7 @@ import com.example.backend.dto.LoginRespuestaDTO;
 import com.example.backend.dto.UsuarioActualizarDTO;
 import com.example.backend.dto.UsuarioRegistroDTO;
 import com.example.backend.dto.UsuarioRespuestaDTO;
+import com.example.backend.exception.EmailYaRegistradoException;
 import com.example.backend.exception.RecursoNoEncontradoException;
 import com.example.backend.model.Usuario;
 import com.example.backend.repository.UsuarioRepository;
@@ -12,6 +13,7 @@ import com.example.backend.service.UsuarioService;
 
 import jakarta.validation.Valid;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -55,7 +57,8 @@ public class UsuarioController {
                 );
 
 
-        return ResponseEntity.ok(respuesta);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(respuesta);
 
     }
 
@@ -130,7 +133,16 @@ public class UsuarioController {
 
     }
 
+    @ExceptionHandler(EmailYaRegistradoException.class)
+    public ResponseEntity<String> manejarEmailYaRegistrado(
+            EmailYaRegistradoException ex
+    ) {
 
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(ex.getMessage());
+
+    }
 
     private Usuario obtenerUsuarioAutenticado(
             Authentication authentication

@@ -290,12 +290,6 @@ function obtenerDatosFormulario(){
 
         completada:false,
 
-        idUsuario:Number(
-            localStorage.getItem(
-                "idUsuario"
-            )
-        ),
-
         idCategoria:Number(
             document.getElementById(
                 "categoria"
@@ -420,11 +414,26 @@ async function guardarTarea(){
 
 
     }
-    catch(error){
+   catch(error){
 
-      mostrarMensaje(error.message, "error");
+    if(error.errores){
 
+        const primerError =
+            Object.values(error.errores)[0];
+
+        mostrarMensaje(
+            primerError || error.message,
+            "error"
+        );
+
+        return;
     }
+
+    mostrarMensaje(
+        error.message,
+        "error"
+    );
+}
 
 }
 

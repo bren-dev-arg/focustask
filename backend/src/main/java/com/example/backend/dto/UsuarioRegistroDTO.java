@@ -2,25 +2,39 @@ package com.example.backend.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public class UsuarioRegistroDTO {
 
-    @NotBlank
+    @NotBlank(message = "El nombre es obligatorio")
+    @Size(min = 3, max = 50, message = "El nombre debe tener entre 3 y 50 caracteres")
+    @Pattern(regexp = "^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$", message = "El nombre solo puede contener letras")
     private String nombre;
 
 
-    @NotBlank
+    @NotBlank(message = "El apellido es obligatorio")
+    @Size (min = 3, max = 50, message ="El apellido debe tener entre 3 y 50 caracteres")
+    @Pattern(regexp = "^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$", message = "El apellido solo puede contener letras")
     private String apellido;
 
 
-    @NotBlank
+    @NotBlank(message = "El correo electrónico es obligatorio")
     @Email
+    @Size(max = 100, message = "El correo no puede superar los 100 caracteres")
+    @Pattern(
+            regexp = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+            message = "El correo debe ser válido (ejemplo: usuario@dominio.com)"
+    )
     private String email;
 
 
-    @NotBlank
-    @Size(min = 6)
+    @NotBlank(message = "La contraseña es obligatoria")
+    @Size(min = 8,max = 64, message = "La contraseña debe tener entre 8 y 64 caracteres")
+    @Pattern(
+            regexp = "^\\S+$",
+            message = "La contraseña no puede contener espacios"
+    )
     private String contrasena;
 
 

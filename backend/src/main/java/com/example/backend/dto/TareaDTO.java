@@ -1,25 +1,29 @@
 package com.example.backend.dto;
 
 import java.time.LocalDate;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+
+import jakarta.validation.constraints.*;
 
 
 public class TareaDTO {
 
 
-    @NotBlank
+    @NotBlank(message = "El titulo es obligatorio")
+    @Size(min = 3, max = 255, message=  "El título debe tener entre 3 y 255 caracteres")
+    @Pattern(regexp = "^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$",message = "El titulo debe contener solo letras")
     private String titulo;
 
 
     private LocalDate fechaLimite;
 
 
-    @NotNull
+    @NotNull(message = "La categoría es obligatoria")
+    @Positive(message = "La categoría seleccionada no es válida")
     private Long idCategoria;
 
 
-    @NotNull
+    @NotNull(message = "La prioridad es obligatoria")
+    @Positive(message = "La prioridad seleccionada no es válida")
     private Long idPrioridad;
 
 

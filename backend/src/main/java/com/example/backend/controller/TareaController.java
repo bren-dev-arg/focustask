@@ -4,10 +4,13 @@ import com.example.backend.dto.EstadoTareaDTO;
 import com.example.backend.dto.TareaActualizarDTO;
 import com.example.backend.dto.TareaDTO;
 import com.example.backend.dto.TareaRespuestaDTO;
+import com.example.backend.exception.RecursoNoEncontradoException;
 import com.example.backend.model.Usuario;
 import com.example.backend.repository.UsuarioRepository;
 import com.example.backend.service.TareaService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Positive;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -49,7 +52,7 @@ public class TareaController {
                         authentication.getName()
                 )
                 .orElseThrow(
-                        () -> new RuntimeException(
+                        () -> new RecursoNoEncontradoException(
                                 "Usuario no encontrado"
                         )
                 );
@@ -90,7 +93,7 @@ public class TareaController {
                 obtenerUsuarioAutenticado(authentication);
 
 
-        return ResponseEntity.ok(
+        return ResponseEntity.status(HttpStatus.CREATED).body(
                 tareaService.crearTarea(
                         dto,
                         usuario
@@ -107,6 +110,7 @@ public class TareaController {
 
     @PutMapping("/{id}")
     public ResponseEntity<TareaRespuestaDTO> actualizarTarea(
+            @Positive
             @PathVariable Long id,
             @Valid @RequestBody TareaActualizarDTO dto,
             Authentication authentication
@@ -135,6 +139,7 @@ public class TareaController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminarTarea(
+            @Positive
             @PathVariable Long id,
             Authentication authentication
     ){
@@ -162,8 +167,9 @@ public class TareaController {
 
     @PatchMapping("/{id}/estado")
     public ResponseEntity<TareaRespuestaDTO> cambiarEstado(
+            @Positive
             @PathVariable Long id,
-            @RequestBody EstadoTareaDTO dto,
+           @Valid  @RequestBody EstadoTareaDTO dto,
             Authentication authentication
     ){
 

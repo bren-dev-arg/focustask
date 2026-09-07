@@ -1,9 +1,7 @@
 const API_URL = "http://localhost:8080/api/tareas";
 
 function obtenerToken() {
-
     return localStorage.getItem("token");
-
 }
 
 function headersAuth() {
@@ -16,14 +14,27 @@ function headersAuth() {
     };
 
     if (token) {
-
         headers.Authorization = `Bearer ${token}`;
-
     }
 
     return headers;
-
 }
+
+
+async function manejarRespuestaError(respuesta) {
+
+    const datos = await respuesta.json();
+
+    const error = new Error(
+        datos.mensaje || "Ocurrió un error"
+    );
+
+    error.estado = datos.estado;
+    error.errores = datos.errores || {};
+
+    throw error;
+}
+
 
 export async function obtenerTareas() {
 
@@ -31,25 +42,17 @@ export async function obtenerTareas() {
         API_URL,
         {
             method: "GET",
-
-            headers:
-                headersAuth()
+            headers: headersAuth()
         }
     );
 
     if (!respuesta.ok) {
-
-        const mensaje = await respuesta.text();
-
-        throw new Error(
-            mensaje
-        );
-
+        await manejarRespuestaError(respuesta);
     }
 
     return await respuesta.json();
-
 }
+
 
 export async function crearTarea(tarea) {
 
@@ -57,29 +60,18 @@ export async function crearTarea(tarea) {
         API_URL,
         {
             method: "POST",
-
-            headers:
-                headersAuth(),
-
-            body:
-                JSON.stringify(tarea)
-
+            headers: headersAuth(),
+            body: JSON.stringify(tarea)
         }
     );
 
     if (!respuesta.ok) {
-
-        const mensaje = await respuesta.text();
-
-        throw new Error(
-            mensaje
-        );
-
+        await manejarRespuestaError(respuesta);
     }
 
     return await respuesta.json();
-
 }
+
 
 export async function actualizarTarea(
     id,
@@ -90,29 +82,18 @@ export async function actualizarTarea(
         `${API_URL}/${id}`,
         {
             method: "PUT",
-
-            headers:
-                headersAuth(),
-
-            body:
-                JSON.stringify(tarea)
-
+            headers: headersAuth(),
+            body: JSON.stringify(tarea)
         }
     );
 
     if (!respuesta.ok) {
-
-        const mensaje = await respuesta.text();
-
-        throw new Error(
-            mensaje
-        );
-
+        await manejarRespuestaError(respuesta);
     }
 
     return await respuesta.json();
-
 }
+
 
 export async function eliminarTarea(id) {
 
@@ -120,25 +101,17 @@ export async function eliminarTarea(id) {
         `${API_URL}/${id}`,
         {
             method: "DELETE",
-
-            headers:
-                headersAuth()
+            headers: headersAuth()
         }
     );
 
     if (!respuesta.ok) {
-
-        const mensaje = await respuesta.text();
-
-        throw new Error(
-            mensaje
-        );
-
+        await manejarRespuestaError(respuesta);
     }
 
     return true;
-
 }
+
 
 export async function completarTarea(
     id,
@@ -149,30 +122,16 @@ export async function completarTarea(
         `${API_URL}/${id}/estado`,
         {
             method: "PATCH",
-
-            headers:
-                headersAuth(),
-
-            body:
-                JSON.stringify({
-
-                    completada
-
-                })
-
+            headers: headersAuth(),
+            body: JSON.stringify({
+                completada
+            })
         }
     );
 
     if (!respuesta.ok) {
-
-        const mensaje = await respuesta.text();
-
-        throw new Error(
-            mensaje
-        );
-
+        await manejarRespuestaError(respuesta);
     }
 
     return await respuesta.json();
-
 }

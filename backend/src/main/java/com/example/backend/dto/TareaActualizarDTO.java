@@ -1,17 +1,25 @@
 package com.example.backend.dto;
 
 import java.time.LocalDate;
-import jakarta.validation.constraints.NotBlank;
+
+import jakarta.validation.constraints.*;
 
 public class TareaActualizarDTO {
 
-    @NotBlank
+    @NotBlank(message = "El titulo es obligatorio")
+    @Size(min = 3, max = 255, message= "El titulo no puede superar los 255 caracteres")
+    @Pattern(regexp = "^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$",message = "El titulo debe contener letras")
     private String titulo;
 
+    @FutureOrPresent(message = "La fecha límite no puede ser anterior a hoy")
     private LocalDate fechaLimite;
 
+    @NotNull
+    @Positive(message = "La categoría seleccionada no es válida")
     private Long idCategoria;
 
+    @NotNull
+    @Positive(message = "La prioridad seleccionada no es válida")
     private Long idPrioridad;
 
 

@@ -1,5 +1,6 @@
 import {
     validarNombre,
+    validarApellido,
     validarEmail,
     validarContrasena,
     validarConfirmacionContrasena
@@ -172,16 +173,19 @@ function validarFormulario(datos){
 
 
 
-    if(!datos.apellido){
+  const errorApellidoTexto =
+    validarApellido(datos.apellido);
 
-        mostrarError(
-            errorApellido,
-            "El apellido es obligatorio"
-        );
+if(errorApellidoTexto){
 
-        valido = false;
+    mostrarError(
+        errorApellido,
+        errorApellidoTexto
+    );
 
-    }
+    valido = false;
+
+}
 
 
 

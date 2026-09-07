@@ -4,6 +4,7 @@ import com.example.backend.dto.LoginDTO;
 import com.example.backend.dto.LoginRespuestaDTO;
 import com.example.backend.dto.UsuarioActualizarDTO;
 import com.example.backend.dto.UsuarioRegistroDTO;
+import com.example.backend.exception.EmailYaRegistradoException;
 import com.example.backend.exception.RecursoNoEncontradoException;
 import com.example.backend.mapper.UsuarioMapper;
 import com.example.backend.model.Rol;
@@ -54,7 +55,7 @@ public class UsuarioService {
 
         if (usuarioRepository.findByEmail(dto.getEmail()).isPresent()) {
 
-            throw new RuntimeException(
+            throw new EmailYaRegistradoException(
                     "El email ya está registrado"
             );
 
@@ -90,6 +91,7 @@ public class UsuarioService {
         return usuarioRepository.save(usuario);
 
     }
+
 
 
 
