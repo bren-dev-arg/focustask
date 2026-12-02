@@ -365,17 +365,20 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.01);
-    transition: 
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 
 .tarea-izquierda {
-    display: flex;
+     display: flex;
     align-items: flex-start;
     gap: 12px;
+    flex: 1;
+    min-width: 0;
 }
 
 .circulo-checkbox {
@@ -390,12 +393,17 @@ body {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    flex: 1;
+    min-width: 0;
+
 }
 
 .titulo-tarea {
     font-size: 15px;
     font-weight: 700;
     color: var(--texto-negro);
+    overflow-wrap: anywhere;
+
 }
 
 .fila-etiquetas-tarea {
@@ -432,6 +440,7 @@ body {
     display: flex;
     gap: 8px;
     color: var(--borde-gris);
+    flex-shrink: 0;
 }
 
 .icono-accion {
